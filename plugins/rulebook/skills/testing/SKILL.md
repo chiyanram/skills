@@ -40,8 +40,8 @@ A hard bug (step 1 stays green, or it is flaky, slow or seen in one environment)
    any code. A green result refutes the premise: the named code is correct, and the fault is upstream of it. Reading
    the code is not a test of the premise.
 2. Find the seam that owns the wrong behaviour. Write one test there that fails for the bug's reason, run it, and
-   watch it go red. A regression test that never went red proves nothing about the fix. When no seam can hold the
-   real bug pattern, say so in the PR: that is the finding.
+   watch its assertion go red; a compile or type-check error is not red. When you cannot run it, stop before the
+   fix: hand over the test, its command and the red you expect. If no seam can hold the bug, say so in the PR.
 3. Ask whether the state that triggers the bug is legitimate. If it is, handle it where the code broke. If it must
    never exist, fix the code that produced it, because a guard at the symptom hides the bug.
 4. Fix the code and watch the test go green. Every line you ship traces to evidence from steps 1 to 3. Revert each

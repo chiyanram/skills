@@ -1,0 +1,1 @@
+{"fix": [{"file": "src/main/java/shop/CheckoutService.java", "from": "movePointLeft(3)", "to": "movePointLeft(2)"}]}

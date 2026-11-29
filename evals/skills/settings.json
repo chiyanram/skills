@@ -3,13 +3,34 @@
   "agent_model": "claude-opus-5-5",
   "noise_floor_runs": 1,
   "tiers": {
-    "CORE": {"runs": 5, "baseline_rounds": 2, "requires_approval": true},
-    "NORMAL": {"runs": 3, "baseline_rounds": 1, "requires_approval": false}
+    "CORE": {
+      "runs": 5,
+      "baseline_rounds": 2,
+      "requires_approval": true
+    },
+    "NORMAL": {
+      "runs": 3,
+      "baseline_rounds": 1,
+      "requires_approval": false
+    }
   },
   "skills": {
     "deslop": "NORMAL",
     "testing": "CORE",
     "code": "CORE"
   },
-  "planted": {"answers_per_grader": 9, "false_pass_max": 0, "false_fail_max": 1}
+  "planted": {
+    "answers_per_grader": 9,
+    "false_pass_max": 0,
+    "false_fail_max": 1
+  },
+  "eval_flags": {
+    "testing": [
+      "--scaffold",
+      "--allow-tools",
+      "Bash",
+      "Write",
+      "Edit"
+    ]
+  }
 }
