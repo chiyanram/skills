@@ -44,7 +44,7 @@ Open questions  each with its decider
 Deviations      each change from the approved design, with why
 Follow-ups      each ticket filed
 Learnings       what a skill got wrong or lacked, for skill feedback
-Next            the next stage, or the one step the person takes
+Next            the next stage or the person's one step, the files to read first, and any trap found
 ```
 
 Before you write `What ran @SHA`, match each line to a command this session ran at that commit. Write `not run` on a

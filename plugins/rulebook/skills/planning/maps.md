@@ -50,7 +50,8 @@ far**.
 
 ## The way out
 
-When every question on the map is decided, cut the build into tickets by `program-design.md`. `crq` builds each one.
+When every question on the map is decided, cut the build into tickets by `program-design.md`. `crq` builds each one,
+and posts its report's `Next` line on the map, so the map shows what the build found.
 
 ## Review
 
