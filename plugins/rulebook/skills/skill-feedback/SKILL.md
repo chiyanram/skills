@@ -1,13 +1,13 @@
 ---
 name: skill-feedback
-description: Use at the end of a session in any project to turn where a rulebook skill or this repo's tooling failed into issues for the skills repo - a correction, a retraction, a redo, a rule that misled or a rule that was missing. Drafts each issue with its proposed fix and the case that proves it; files only on the person's yes.
+description: Use at the end of a session, or across the Learnings of finished crq tickets, to turn where a rulebook skill, this repo's tooling or the project's own checks failed into issues - a correction, a retraction, a redo, a rule that misled or was missing, a check the project lacks. Drafts each issue with its proposed fix and the case that proves it; files only on the person's yes. About one run in five tickets, failed tickets first.
 disable-model-invocation: true
 ---
 
 # Skill feedback
 
-Turn this session's evidence into issues on `chiyanram/skills`, so each skill is fixed from real use. A person starts
-it by hand. It reads the session and changes no skill and no code.
+Turn this session's evidence, or the Learnings line of each crq ticket the person names, into issues, so each skill
+and each project check is fixed from real use. A person starts it by hand. It changes no skill and no code.
 
 ```
 session ──▶ find gaps ──▶ trace each to its owner ──▶ draft issues ──▶ person: yes / no / edit ──▶ file the yes
@@ -27,15 +27,19 @@ Each gap has one **owner** in the skills repo:
 - tooling: a file of the skills repo itself, such as `scripts/skill_eval.py`, `.github/workflows/release.yml` or
   `CONTRIBUTING.md`; name the file.
 
-A gap in another project's own code or in the agent harness has no owner here. Report it in one line and file
-nothing.
+- project: a check the project lacks or has unwired, a project with no hook or CI job that runs its lint and tests,
+  or a line in its `AGENTS.md` that changes nothing; it becomes a ticket on the project's own tracker.
+
+A bug in the project's code, or a gap in the agent harness, has no owner here. Report it in one line and file nothing.
 
 ## Steps
 
 1. **List the skills that loaded**, and the skills-repo files the session ran or edited. If no skill loaded, look
    for work a skill covers that ran without it (a trigger gap). Done when each is named with the work it was used for.
 2. **Find the gaps.** Read the whole session, including the part before any summary: the harness transcript holds
-   it when the context was compacted. Done when every correction, retraction and redo is listed with its quote.
+   it when the context was compacted. For a named ticket, read its report's Learnings line and the PR threads. Keep a
+   gap only when it will still hold in six months and would change what a future agent does; leave out SHAs, versions
+   and counts. Done when every correction, retraction and redo is listed with its quote.
 3. **Trace each gap to its owner.** Read the rule in the installed skill, or the tooling file, before you name it.
    Drop a gap that an existing rule already covers and that the agent missed, and say which rule. Done when
    each gap has an owner or a one-line reason it has none.
@@ -50,8 +54,10 @@ nothing.
      checks; for tooling, the test and the fixture it uses. A fix without its case cannot be proved.
 6. **Show every draft at once** and wait. File only the drafts the person says yes to, because an issue is public
    the moment it is filed: `gh issue create -R chiyanram/skills --label needs-triage`, or `gh issue comment` for a
-   twin. If `gh` cannot reach the repo, print the drafts for the person to paste.
-7. **Report** one line per gap: its issue link, "comment on #N", "no owner: <why>" or "not filed".
+   twin. File a project ticket with the create command in `docs/agents/issue-tracker.md`. If the tracker cannot be
+   reached, print the drafts for the person to paste.
+7. **Report** one line per gap, under Filed (its link, or "comment on #N"), Rejected (the person's no, with their
+   reason) or No owner (why).
 
 ## Issue shape
 
