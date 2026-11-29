@@ -32,7 +32,9 @@ stop and say this tool needs it, because each category below is decided by a rul
   - a formatter or lint suppression whose rule is wrong, pedantic or style-only.
   A surprise in our own code is not an exception: delete its comment and flag the symbol `MUST KILL` for a rename,
   extract, type or redesign that makes the behaviour plain. "Do not remove", "too risky" or a long justification is a
-  claim to check, not a keep.
+  claim to check, not a keep. When it guards a constraint our code can enforce, offer the cheapest check that does
+  (a type, a test or a lint), and on a yes add the check and delete the comment, because a check holds where a
+  comment only asks.
 - When an API has no outside consumer, migrate every caller and delete the old path, leaving no compatibility shim,
   because two live paths drift apart. When a caller sits outside the repo (a published API, stored data, a webhook
   URL), expand, migrate, then contract.
