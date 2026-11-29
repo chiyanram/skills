@@ -21,6 +21,25 @@ written in this repo has no source to name; it is listed under [Written here](#w
 - Changes: written here; it takes only the comment keep-list and the `MUST KILL` flag from comment-sicko, without its
   persona, and the "is the triggering state legitimate?" test from principle-fix-root-causes.
 
+## explain-pr
+
+- Source: pbabu0192/pr-explain-skill, `SKILL.md`, `GUIDE.md` and `BUILDER.md` (its t2pr v1.24.2 copy)
+- Commit: d2fdc7cce6f32441f042c466b4aeaf729fa28402
+- Licence: none found in that repo, so its method only, rewritten. None of its text, scripts, styles or page is copied.
+- Also from: humanlayer/skills, `plugins/show-me/skills/show-me/SKILL.md` at 4d69d20f6e9b57b4fcf0d501ccfb1be961f0f329,
+  MIT, Copyright (c) 2026 HumanLayer (the call, file and component tree views); mattpocock/skills,
+  `skills/engineering/pr/SKILL.md` at bbadaa631c37af594e5a05c9cefacd9956136b18, MIT, Copyright (c) 2026 Matt Pocock
+  (trees drawn as `diff` blocks; the door and the proof of each change); cursor/plugins, `pstack/skills/ketchup/SKILL.md` at
+  b7b93c36be9bcc36a74db438e0fd385d660bc559, MIT, Copyright (c) 2026 Lauren Tan (the size limits for a picture), `ketchup-video` (one picture changed from chapter to chapter) and `statechart` (a
+  state diagram for states), at the same commit;
+  mattpocock/skills, `skills/engineering/teach/SKILL.md` at bbadaa631c37af594e5a05c9cefacd9956136b18, MIT
+  (answers folded for recall), and `skills/productivity/wait-what/SKILL.md` (re-pitch an answer that did not land). The idea of before and after in one layout is from ampcode/official-plugins,
+  `skills/explaining-code/SKILL.md` at 0884fcce7ba8e1cae3e19b228b8a34f6787c84fd, no licence found, so written in our
+  words.
+- Changes: typed-only; GitHub pull requests and GitLab merge requests; the explanation is `explain.md` in the reader's
+  folder, with no HTML page, no background builder and no page questions, so it needs only `gh` or `glab`; follow-ups
+  are answered in the chat; pictures are chosen by what the reader compares, in `views.md`.
+
 ## git-guardrails
 
 - Source: mattpocock/skills, `skills/misc/git-guardrails-claude-code/` (SKILL.md and `scripts/block-dangerous-git.sh`)
