@@ -26,6 +26,8 @@ import sys
 from datetime import date
 from pathlib import Path
 
+import red_check
+
 ROOT = Path(__file__).resolve().parent.parent
 PLUGINS = ROOT / "plugins"
 EVALS = ROOT / "evals" / "skills"
@@ -35,6 +37,7 @@ STAGED_EVAL_DIR = "skill-evals"
 REFERENCE_TEMPLATE = EVALS / "reference-grader.md"
 REFERENCE_GRADER = "reference-match.md"
 GRADER_THREW = "grader threw"
+CASE_FILES = ("prompt.md", "reference.md", "case.yaml", "setup.sh", "verify.json")
 
 
 def settings() -> dict:
@@ -75,10 +78,10 @@ def sha(path: Path) -> str:
 
 
 def case_inputs(folder: Path) -> dict[str, str]:
-    """A hash of every file that decides a verdict: each case's prompt, graders and reference answer, and the
-    reference grader they are written into."""
-    found = {str(p.relative_to(folder)): sha(p) for p in sorted(folder.glob("*/**/*.md"))
-             if p.name in ("prompt.md", "reference.md") or p.parent.name == "graders"}
+    """A hash of every file that decides a verdict: each case's prompt, graders and reference answer, its fixture
+    script, fix and case file, and the reference grader they are written into."""
+    found = {str(p.relative_to(folder)): sha(p) for p in sorted(folder.glob("*/**/*")) if p.is_file()
+             and (p.name in CASE_FILES or (p.parent.name == "graders" and p.suffix == ".md"))}
     template = folder.parent.parent / REFERENCE_TEMPLATE.name
     if any(k.endswith("/reference.md") for k in found) and template.is_file():
         found[template.name] = sha(template)
@@ -137,10 +140,12 @@ def stage(skill: str, slice_: str, candidate: Path | None, work: Path, drafts: b
     return staged
 
 
-def eval_command(staged: Path, runs: int, result: Path, conf: dict) -> list[str]:
+def eval_command(staged: Path, runs: int, result: Path, conf: dict, skill: str = "") -> list[str]:
+    """The eval command; a skill's extra flags in settings.json, such as a fixture or a tool grant, go last."""
     return ["claude", "plugin", "eval", str(staged), "--eval-dir", STAGED_EVAL_DIR, "--ablation", "none",
             "--runs", str(runs), "--judge-model", conf["judge_model"], "--model", conf["agent_model"],
-            "--keep-temp", "--trust-plugin", "--no-publish", "--json", str(result)]
+            "--keep-temp", "--trust-plugin", "--no-publish", "--json", str(result),
+            *conf.get("eval_flags", {}).get(skill, [])]
 
 
 def loaded_marker(skill: str) -> re.Pattern:
@@ -185,8 +190,21 @@ def grader_counts(runs: list[dict]) -> tuple[dict[str, dict[str, int]], list[str
     return counts, errors
 
 
+def red_counts(case_dir: Path, runs: list[dict]) -> tuple[dict[str, dict[str, int]], list[str]]:
+    """The red_check rows for a case with a fixture: each valid run's test, run on the bug and on the fix."""
+    counts: dict[str, dict[str, int]] = {row: {"passed": 0, "runs": 0} for row in (red_check.RED, red_check.GREEN)}
+    notes = []
+    for run in runs:
+        verdicts, note = red_check.check(case_dir, Path(run["tracePath"]))
+        notes.append(note)
+        for row, passed in verdicts.items():
+            counts[row]["runs"] += 1
+            counts[row]["passed"] += 1 if passed else 0
+    return counts, notes
+
+
 def summarize(results: list[dict], skill: str, arm: str, slice_: str, words: int, conf: dict,
-              inputs: dict[str, str]) -> dict:
+              inputs: dict[str, str], case_root: Path | None = None) -> dict:
     for result in results:
         if result.get("schemaVersion") != 1:
             raise SystemExit(f"unknown eval result schemaVersion {result.get('schemaVersion')!r}; update skill_eval.py")
@@ -196,7 +214,7 @@ def summarize(results: list[dict], skill: str, arm: str, slice_: str, words: int
     for result in results:
         for case in result["cases"]:
             runs.setdefault(case["name"], []).extend(case["arms"]["with"])
-    cases, errors, models = {}, {}, set()
+    cases, errors, models, red_notes = {}, {}, set(), {}
     for name, case_runs in runs.items():
         valid = []
         for run in case_runs:
@@ -207,6 +225,10 @@ def summarize(results: list[dict], skill: str, arm: str, slice_: str, words: int
             else:
                 valid.append(run)
         cases[name], grader_errors = grader_counts(valid)
+        if case_root is not None and red_check.applies(case_root / name):
+            rows, notes = red_counts(case_root / name, valid)
+            cases[name].update(rows)
+            red_notes[name] = notes
         if grader_errors:
             errors.setdefault(name, []).extend(grader_errors)
     return {"skill": skill, "arm": arm, "slice": slice_, "skill_words": words,
@@ -214,7 +236,7 @@ def summarize(results: list[dict], skill: str, arm: str, slice_: str, words: int
             "started_at": min(r["startedAt"] for r in results),
             "cost_usd": round(sum(r["costUsd"] for r in results), 4),
             "judge_model": conf["judge_model"], "agent_models": sorted(models), "inputs": inputs,
-            "cases": cases, "errors": errors}
+            "cases": cases, "errors": errors, **({"red_check": red_notes} if red_notes else {})}
 
 
 def rates(summary: dict) -> dict[tuple[str, str], float]:
@@ -376,7 +398,7 @@ def run_rounds(skill: str, slice_: str, candidate: Path | None, conf: dict, draf
             work = EVALS / ".work" / f"{skill}-{arm}-{slice_}"
             staged = stage(skill, slice_, folder, work, drafts)
             result = work / f"result-{i}.json"
-            subprocess.run(eval_command(staged, per_round, result, conf), check=False)
+            subprocess.run(eval_command(staged, per_round, result, conf, skill), check=False)
             results[arm].append(result)
     for arm, folder in arms:
         main(["summarize", *map(str, results[arm]), skill, "--arm", arm, "--slice", slice_]
@@ -435,7 +457,7 @@ def main(argv: list[str]) -> int:
         work = args.work or EVALS / ".work" / f"{args.skill}-{arm}-{args.slice}"
         staged = stage(args.skill, args.slice, args.candidate, work, args.draft_references)
         result = work / "result.json"
-        command = eval_command(staged, tier_of(conf, args.skill)["runs"], result, conf)
+        command = eval_command(staged, tier_of(conf, args.skill)["runs"], result, conf, args.skill)
         summary = ["python3", "scripts/skill_eval.py", "summarize", str(result), args.skill, "--arm", arm,
                    "--slice", args.slice] + (["--candidate", str(args.candidate)] if args.candidate else [])
         print(f"staged {staged}\n\nrun (real model calls):\n  {' '.join(command)}\nthen:\n  {' '.join(summary)}")
@@ -444,7 +466,7 @@ def main(argv: list[str]) -> int:
     if args.command == "summarize":
         folder = skill_dir(args.skill, args.candidate)
         summary = summarize([load(r) for r in args.result], args.skill, args.arm, args.slice, skill_words(folder),
-                            conf, case_inputs(cases_dir(args.skill, args.slice)))
+                            conf, case_inputs(cases_dir(args.skill, args.slice)), cases_dir(args.skill, args.slice))
         stamp = summary["started_at"][:19].replace(":", "")
         write(args.out or EVALS / args.skill / "results" / f"{stamp}-{args.arm}-{args.slice}.json", summary)
         for case, errors in sorted(summary["errors"].items()):
