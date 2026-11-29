@@ -34,6 +34,13 @@ instruction on every run and does what the words say.
   keep the sentence, and name the rule you skipped in the PR body.
 - Leave compliant text alone. A rewrite keeps every condition, number and scope word of the text it replaces. A
   shorter sentence that drops a condition is a wrong sentence.
+- Before you add a line to an instruction, look for a line to cut, merge or sharpen instead: a rule that says the same,
+  a special case that a general rule covers, or a rule that contradicts it. Keep each rule in one place, because two
+  rules that pull apart make the reader pick one.
+- Write the general rule, not the incident that showed it. Test: if the incident had never happened, would the rule
+  still read as obvious and useful? A rule cut to one incident also fires where it does not fit.
+- Keep MUST, NEVER and capitals for an invariant that breaks something when missed. Emphasis makes a model apply the
+  rule too often; when a rule fires too often, remove its emphasis, and add no second rule to hold it back.
 
 ## Good / Bad
 
@@ -89,3 +96,6 @@ Walk every line of text that the change adds or edits. Each line is a blocker un
   prompt, such as "Write clear code" or "Be careful".
 - A rewrite of text that followed these rules already.
 - A vague claim where the text could name the mechanism, the symbol or the number.
+- A new line where an existing rule could be cut, merged or sharpened, or two rules that pull apart.
+- A rule written for one incident that does not read as obvious without it. (warning)
+- MUST, NEVER or capitals on a rule that is not an invariant, or a rule added to hold back another one.
