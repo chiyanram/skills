@@ -1,10 +1,10 @@
 {
   "approved": "operator",
-  "held_out": "evals/skills/code/results/2026-11-28T110559-full-held-out.json",
-  "recorded": "2026-11-28",
+  "held_out": "evals/skills/code/results/2026-11-29T100430-full-held-out.json",
+  "recorded": "2026-11-29",
   "skill": "code",
   "tune": [
-    "evals/skills/code/results/2026-11-28T095313-full-tune.json",
-    "evals/skills/code/results/2026-11-28T103059-full-tune.json"
+    "evals/skills/code/results/2026-11-29T070107-full-tune.json",
+    "evals/skills/code/results/2026-11-29T074653-full-tune.json"
   ]
 }

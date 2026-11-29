@@ -247,10 +247,19 @@ List<Loan> findWithRenewalsByIdIn(Collection<Long> ids);
 - Add a check or fix the type; never silence the compiler with a non-null `!` or an `as` cast, because each hides a
   runtime crash the compiler could catch. Check a value against a type with `satisfies`, and narrow a union by its
   discriminant, `in`, `typeof` or an `isX` predicate.
+- Model variants as a union with a `kind` literal, never one type with a bag of optional fields, because the bag lets
+  a value hold fields from two variants at once.
+- Give each id or unit its own branded type, such as `string & { readonly __brand: "LoanId" }`, made only by a guard
+  that checks it, because two plain strings swap with no error.
+- Make a type guard check every field its name claims, because a guard that lies hides the bug behind a safe name.
+- Use a non-empty tuple `[T, ...T[]]` only where the plain array forces a `!`, a cast or a "cannot happen" throw.
+- Build partial test data with a typed helper, such as `fromPartial` from `@total-typescript/shoehorn`, never `as`,
+  because an `as` in a test hides the same shape errors it hides in code.
 - End a `switch` over a union with `const _exhaustive: never = x` in the default arm, because without it a new variant
   compiles with no case.
-- Derive frontend DTO types from the backend's OpenAPI schema, never a hand-written parallel type, because a copy
-  drifts when the schema changes.
+- Derive frontend DTO types from the backend's OpenAPI schema, a type from the repo's schema library (`z.infer`), and
+  a variant from `Pick`, `Omit` or `ReturnType`, never a hand-written parallel type, because a copy drifts when the
+  schema changes.
 
 ## Angular components
 
