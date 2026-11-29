@@ -154,11 +154,12 @@ The skill copies no file. Its notes are written here, from the sources below; a 
   trade-off), the throwaway prototype on its own branch that prints its state, and tickets published blockers first
   with a "Blocked by" line. Left out: the ADR file format, UI prototypes and `.scratch/`.
 
-- Source: humanlayer/skills, `plugins/rpi/skills/rpi/references/create-research-questions/process.md` (rpi)
+- Source: humanlayer/skills, `plugins/rpi/skills/rpi/references/create-research-questions/process.md` and
+  `plugins/rpi/skills/rpi/references/create-research/process.md` (rpi)
 - Commit: 4d69d20f6e9b57b4fcf0d501ccfb1be961f0f329
 - Licence: MIT, Copyright (c) 2026 HumanLayer
-- Changes: no file copied. It takes neutral research questions with the wanted change kept out of them. Left out:
-  the rpi documents and phases.
+- Changes: no file copied. It takes neutral research questions with the wanted change kept out of them, and a
+  heading that states the finding, not the topic, with our own example. Left out: the rpi documents and phases.
 
 ## code
 

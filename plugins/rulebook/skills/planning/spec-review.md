@@ -15,7 +15,9 @@ design. Read it when you write, revise or review a spec or a design before appro
 - Research **blind**, in two steps. First write questions from the ticket, each about how the code works today, with the
   files and links the ticket names, and none naming the wanted change. Then give only that questions file to a fresh
   read-only helper, never the ticket, the spec or the wanted change, because a helper that knows the goal reports what
-  supports it. It reports what is there, with no fixes, critique or proposals.
+  supports it. It reports what is there, with no fixes, critique or proposals. It heads each finding with the claim
+  it proves, such as "A reminder goes out only for a loan due within two days", never a topic such as "Reminders",
+  because a reader who skims the headings gets the findings.
 - Look up what code and docs can answer before you ask the human. Each question still open at approval names its
   decider, options with a recommendation, and why it does not block building, because a bare question outlives the
   build. A draft spec may hold open questions.
