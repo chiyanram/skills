@@ -66,7 +66,7 @@ written in this repo has no source to name; it is listed under [Written here](#w
 ## software-factory
 
 - Source: mattpocock/skills, `skills/in-progress/software-factory/` (`SKILL.md` and its surveys; in progress upstream)
-- Commit: 4ae2317ddb22b046e26455e4f9c9b3aaaf62212d
+- Commit: bbadaa631c37af594e5a05c9cefacd9956136b18
 - Licence: MIT, Copyright (c) 2026 Matt Pocock
 - Changes: none; copied as written, and typed-only upstream.
 
