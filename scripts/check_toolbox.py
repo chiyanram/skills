@@ -3,7 +3,8 @@
 Fails when a toolbox `SKILL.md` lacks `disable-model-invocation: true`; when a toolbox skill has no section in
 `THIRD_PARTY_NOTICES.md` naming its source, commit and licence and is not listed under its `## Written here` section;
 when that list names no toolbox skill; or when a toolbox file holds a `git push`, a `gh pr merge`, a `.cursor/` path or
-a Grok model. A repo without `plugins/toolbox/` passes.
+a Grok model. A settings.json permission rule such as `Bash(git push * --force)` names a command to deny, not one to
+run, so its text is not read. A repo without `plugins/toolbox/` passes.
 """
 import re
 import sys
@@ -16,6 +17,7 @@ NOTICES = "THIRD_PARTY_NOTICES.md"
 NOTICE_FIELDS = ("Source:", "Commit:", "Licence:")
 WRITTEN_HERE = "Written here"
 LISTED = re.compile(r"^- +`?([\w-]+)`?", re.M)
+PERMISSION_RULE = re.compile(r'"Bash\([^)]*\)"')
 FORBIDDEN = [
     (re.compile(r"\bgit\s+push\b"), "a `git push`"),
     (re.compile(r"\bgh\s+pr\s+merge\b"), "a `gh pr merge`"),
@@ -59,7 +61,7 @@ def forbidden(path: Path) -> list[str]:
     except UnicodeDecodeError:
         return []
     return [f"{path}:{number}: {what} in a toolbox file" for number, line in enumerate(lines, 1)
-            for pattern, what in FORBIDDEN if pattern.search(line)]
+            for pattern, what in FORBIDDEN if pattern.search(PERMISSION_RULE.sub("", line))]
 
 
 def problems(root: Path) -> list[str]:

@@ -83,6 +83,10 @@ class CheckToolboxTest(unittest.TestCase):
                 self.repo.skill("tidy", body=body)
                 self.assert_fails(says)
 
+    def test_should_pass_a_push_named_in_a_permission_deny_rule(self):
+        self.repo.skill("tidy", body='Add `"Bash(git push --force:*)"` under `permissions.deny`.')
+        self.assertEqual(self.check().returncode, 0, self.check().stdout)
+
     def test_should_pass_a_repo_without_a_toolbox(self):
         shutil.rmtree(self.repo.toolbox)
         self.assertEqual(self.check().returncode, 0)
