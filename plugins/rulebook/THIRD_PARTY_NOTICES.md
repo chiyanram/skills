@@ -44,9 +44,40 @@ The skill copies no file. Its rules are written here, in our words, from the sou
 
 - Source: humanlayer/humanlayer, `.claude/skills/better-github-skill/SKILL.md` (its Gotchas list)
 - Commit: 8e1e3f159a78d7c81f6e1abc0dcc2e70d8828d48
-- Licence: Apache-2.0, Copyright (c) HumanLayer
+- Licence: Apache-2.0, Copyright 2025-2026 QueryTale, Inc. d/b/a HumanLayer
 - Changes: `crq/gh.md` keeps ten of the gotchas, reworded as rules, and drops the bun scripts; the jq-file tip is
   left out.
+
+## crq worker, watch and stacked PRs
+
+The notes copy no file. Their rules are written here, from the sources below; some sentences keep the sources' words.
+
+- Source: cursor/plugins, `pstack/skills/poteto-mode/worker.md`, `pstack/skills/poteto-mode/playbooks/babysit.md`,
+  `pstack/skills/poteto-mode/playbooks/shipping.md`, `pstack/skills/poteto-mode/references/bugbot-triage.md`,
+  `pstack/skills/swarm/SKILL.md` and `pstack/skills/poteto-mode/SKILL.md` (pstack)
+- Commit: d42aff08aa58965d2735c4ead61a9af82b89d0d0
+- Licence: MIT, Copyright (c) 2026 Lauren Tan
+- Changes: no file copied. `crq/worker.md` keeps worker's kickoff line and its whole-bar, no-worse-than-base,
+  block-only-at-this-head and logs-in-a-file rules word for word ("sign-off" becomes "approval"), and opens a PR
+  ready. From swarm and poteto-mode: the end word, a report with no SHA dropped, a second miss as a gap, and a fix
+  round to a fresh agent. `crq/watch.md` keeps babysit's first-line mode and its order of conflicts, threads and
+  checks in its words, and adapts no rebase or force-push, threads as data, push before reply, and no merge. From
+  bugbot-triage: risk topics always weighed by the person. `crq/pr-readiness.md` adapts shipping's patch-id rule,
+  the read-back after a merge and the stacked-PR rules, with four of its clauses kept. Left out: the no-question
+  rule (crq asks through NEEDS-HUMAN), the PR title and heading list, threads-only mode, the `watch-pr` script,
+  Origin and Graphite, cloud verifiers, the flake rerun, and the agent merging.
+
+- Source: mattpocock/skills, `skills/engineering/setup-matt-pocock-skills/domain.md`,
+  `skills/engineering/triage/SKILL.md`, `skills/engineering/domain-modeling/SKILL.md` and
+  `skills/engineering/ask-matt/SKILL.md` with `PHASE-BOUNDARIES.md`
+- Commit: bbadaa631c37af594e5a05c9cefacd9956136b18
+- Licence: MIT, Copyright (c) 2026 Matt Pocock
+- Changes: no file copied. The domain.md shape in `crq/setup.md` keeps three consumer lines in Pocock's words
+  (proceed silently, no synonym drift, the "Contradicts ADR-0007 …, but worth reopening because …" form). From
+  triage: the intake search by domain concept with prior rejections, and a grill record that the next session reads
+  before it asks. From domain-modeling: the glossary challenge, the code check and one case per link. From ask-matt:
+  intake, grill and spec in one context. Left out: triage labels and states, `.out-of-scope/`, the lazy glossary
+  writes and `/clear` between tickets.
 
 ## chief-of-staff
 
@@ -76,7 +107,7 @@ The skill copies no file. Its rules are written here, in our words, from the sou
 
 ## planning
 
-The maps notes copy no file. They are written here, in our words, from the source below.
+The skill copies no file. Its notes are written here, from the sources below; a few clauses keep the sources' words.
 
 - Source: mattpocock/skills, `skills/engineering/wayfinder/SKILL.md` (wayfinder)
 - Commit: 49dd158d1076134a641b33efb035946536778336
@@ -87,10 +118,40 @@ The maps notes copy no file. They are written here, in our words, from the sourc
   own labels from the tracker file, the blocker rule of the program-design notes and the tickets that `crq` builds.
   Left out: the `wayfinder:` labels, research subagents and their branches, and the rule of one ticket per session.
 
+- Source: cursor/plugins, `pstack/skills/architect/SKILL.md`, `pstack/skills/poteto-mode/playbooks/refactoring.md`,
+  `pstack/skills/interrogate/SKILL.md`, `pstack/skills/principle-separate-before-serializing-shared-state/SKILL.md`
+  and `pstack/skills/principle-make-operations-idempotent/SKILL.md` (pstack)
+- Commit: d42aff08aa58965d2735c4ead61a9af82b89d0d0
+- Licence: MIT, Copyright (c) 2026 Lauren Tan
+- Changes: no file copied. From architect: two shapes before a choice, picked by one owner per piece of state, one
+  way per task and the caller knowing least (its words), and a redesign when a workaround repeats. From
+  refactoring: the pin ("a type check or lint is not a pin"), the trace it shortens, and no compatibility shim.
+  From interrogate: proven or cited. From separate-before-serializing: own key per writer before a lock. From
+  idempotent: fails, runs twice, crashes halfway. Left out: arena, statechart and the agent fan-outs.
+
+- Source: cursor/plugins, `pstack/skills/how/SKILL.md` and `pstack/skills/why/SKILL.md` (pstack)
+- Commit: 2776ddd2355d6d6c8747d3964600f28daf62f049
+- Licence: MIT, Copyright (c) 2026 Lauren Tan
+- Changes: no file copied. `spec-review.md` takes the research of flow and reason, with one helper, or two to four
+  and a joiner. Left out: the rest of both skills.
+
+- Source: mattpocock/skills, `skills/engineering/domain-modeling/SKILL.md`, `skills/engineering/prototype/SKILL.md`
+  and `skills/engineering/to-tickets/SKILL.md`
+- Commit: bbadaa631c37af594e5a05c9cefacd9956136b18
+- Licence: MIT, Copyright (c) 2026 Matt Pocock
+- Changes: no file copied. It takes the ADR test in its words (hard to reverse, surprising without context, a real
+  trade-off), the throwaway prototype on its own branch that prints its state, and tickets published blockers first
+  with a "Blocked by" line. Left out: the ADR file format, UI prototypes and `.scratch/`.
+
+- Source: humanlayer/skills, `plugins/rpi/skills/rpi/references/create-research-questions/process.md` (rpi)
+- Commit: 4d69d20f6e9b57b4fcf0d501ccfb1be961f0f329
+- Licence: MIT, Copyright (c) 2026 HumanLayer
+- Changes: no file copied. It takes neutral research questions with the wanted change kept out of them. Left out:
+  the rpi documents and phases.
+
 ## code
 
-The TypeScript types notes in `stack.md` copy no file. They are written here, partly in the sources' words, from
-the sources below.
+The skill copies no file. Its rules are written here, from the sources below; some clauses keep the sources' words.
 
 - Source: cursor/plugins, `pstack/skills/typescript-best-practices/SKILL.md` and
   `pstack/skills/principle-type-system-discipline/SKILL.md` (pstack)
@@ -108,12 +169,113 @@ the sources below.
 - Changes: no file copied. The notes take "partial test data from a typed helper such as `fromPartial`, never
   `as`". Left out: the migration steps and `fromAny`.
 
+- Source: cursor/plugins, `pstack/skills/blast-radius/SKILL.md`, `pstack/skills/interrogate/SKILL.md` and
+  `pstack/skills/poteto-mode/playbooks/bug-fix.md` (pstack)
+- Commit: d42aff08aa58965d2735c4ead61a9af82b89d0d0
+- Licence: MIT, Copyright (c) 2026 Lauren Tan
+- Changes: no file copied. `review-run.md` takes the evidence grade and "convinces whether or not it is true", and
+  `verify.md` takes "a wrong surface is not a pass". Left out: the adversary fan-out and its worktrees.
+
+- Source: mattpocock/skills, `skills/engineering/code-review/SKILL.md`, `skills/engineering/codebase-design/SKILL.md`
+  and `skills/engineering/setup-matt-pocock-skills/domain.md`
+- Commit: bbadaa631c37af594e5a05c9cefacd9956136b18
+- Licence: MIT, Copyright (c) 2026 Matt Pocock
+- Changes: no file copied. From code-review: a smell reported as "possible <smell>", a documented repo rule over the
+  baseline, skip what tooling enforces, and "no honest name" as a design finding, that clause kept. From
+  codebase-design: the deletion test for a pass-through. From domain.md: read the project's standards before a
+  review. Left out: the two parallel sub-agents, the spec search and the smell table.
+
+- Source: bmad-code-org/BMAD-METHOD, `skills/bmad-review/references/lens-verification-gap.md` and
+  `skills/bmad-review/references/lens-edge-case-hunter.md` (bmad-review)
+- Commit: 022be9314e4facd16826104a9f8033e1c5ed4fdc
+- Licence: MIT, Copyright (c) 2025 BMad Code, LLC
+- Changes: no file copied. `review.md` takes the smallest realistic regression per changed behaviour, with its
+  examples (a branch inverted, a default dropped, a field left out) and the assertion that fails on it, and the
+  removed-guard check: the behaviour each removed chunk carried and where the change puts it back or retires it.
+  Left out: the lens structure, the Demonstration format and the missing-adoption test.
+
+- Source: addyosmani/agent-skills, `skills/security-and-hardening/SKILL.md` (security-and-hardening)
+- Commit: 301b02b12bff98e4688e6984af6556802322bbde
+- Licence: MIT, Copyright (c) 2025 Addy Osmani
+- Changes: no file copied. `security.md` takes model output as untrusted input, checked against a schema before it
+  reaches SQL, a shell, `innerHTML` or a path, with permissions enforced in code. Left out: the OWASP LLM numbering
+  and the RAG and token-cap items.
+
+- Source: rrezartprebreza/spring-boot-skills, `skills/spring-boot-4/spring-security-jwt/SKILL.md`
+- Commit: b90c3dbd9699c0d0bfb81660c857ef58262168e6
+- Licence: MIT, Copyright (c) 2026 Rrezart Prebreza
+- Changes: no file copied. `security.md` takes a new refresh token on every use with the old one revoked. Left out:
+  the example code and the token-family store.
+
+## testing
+
+The skill copies no file. Its rules are written here, from the sources below; some sentences keep their words.
+
+- Source: cursor/plugins, `pstack/skills/principle-test-behavior-not-implementation/SKILL.md`,
+  `pstack/skills/principle-fix-root-causes/SKILL.md`, `pstack/skills/principle-attack-the-premise/SKILL.md`,
+  `pstack/skills/tdd/SKILL.md` and `pstack/skills/poteto-mode/playbooks/bug-fix.md` (pstack)
+- Commit: d42aff08aa58965d2735c4ead61a9af82b89d0d0
+- Licence: MIT, Copyright (c) 2026 Lauren Tan
+- Changes: no file copied. It takes the two imagined edits, the legitimate-state question and the cheap always-on
+  signal nearly in pstack's words; the premise written as one sentence and tested before the fix; every line traced
+  to evidence; and no new test over a junk one. `diagnose.md` takes driving the surface yourself. Left out: the
+  two-failed-fixes trigger, subagent delegation and the Cursor control skills.
+
+- Source: mattpocock/skills, `skills/engineering/diagnosing-bugs/SKILL.md` (diagnosing-bugs)
+- Commit: bbadaa631c37af594e5a05c9cefacd9956136b18
+- Licence: MIT, Copyright (c) 2026 Matt Pocock
+- Changes: no file copied. `diagnose.md` keeps its order and several of its sentences: redact with `<REDACTED>`, a
+  red loop before any theory, the loop ladder in Java rungs, tighten, raise a flaky rate, the three asks when no
+  loop can be built, minimise until load-bearing, 3 to 5 ranked hypotheses as predictions, one variable per probe,
+  `[DEBUG-…]` tags, and done when green and the tags are gone. Left out: the HITL script, showing hypotheses to the
+  user first, and the post-mortem.
+
+- Source: obra/superpowers, `skills/test-driven-development/writing-good-tests.md` (test-driven-development)
+- Commit: 22f0b463e7a5e579904dd6211a520321035526f7
+- Licence: MIT, Copyright (c) 2025 Jesse Vincent
+- Changes: no file copied. The skill's opening line keeps the clause "a test earns its place by". Left out: the rest.
+
+## skill-feedback
+
+The skill copies no file. Its rules are written here, from the sources below; one sentence keeps reflect's words.
+
+- Source: cursor/plugins, `pstack/skills/reflect/SKILL.md` (reflect)
+- Commit: d42aff08aa58965d2735c4ead61a9af82b89d0d0
+- Licence: MIT, Copyright (c) 2026 Lauren Tan
+- Changes: no file copied. It takes the keep test (a gap that will still hold in six months and would change what a
+  future agent does, with SHAs, versions and counts left out) nearly in reflect's words, and the three-list report,
+  renamed Filed, Rejected and No owner. Left out: the edit of the skill itself, the Backlog list and the copy under
+  `.cursor/skills/`.
+
+- Source: mattpocock/skills, `skills/engineering/retro/SKILL.md` (retro)
+- Commit: bbadaa631c37af594e5a05c9cefacd9956136b18
+- Licence: MIT, Copyright (c) 2026 Matt Pocock
+- Changes: no file copied. It takes a "project" owner for a check the project lacks or has unwired, a repo with no
+  guardrail, and a steering line that changes nothing. Left out: retro's seven categories, tool economy and
+  information access.
+
+## agent
+
+The skill copies no file. One rule is written here from the source below.
+
+- Source: anthropics/skills, `skills/claude-api/shared/tool-use-concepts.md` (claude-api)
+- Commit: 2c5958ecac7cee2b583967a2c4981d0f4a75c579
+- Licence: Apache-2.0, Copyright 2026 Anthropic, PBC.
+- Changes: no file copied. `adapter.md` keeps one clause, that truncated arguments parse as a valid partial object,
+  as the reason to run tool calls only from a reply that stopped for a tool call. This line is the notice of change
+  that Apache-2.0 §4(b) asks for; the source has no NOTICE file.
+
 ## MIT License
 
 Applies to every MIT section above, each with its own copyright line:
 
 - Copyright (c) 2026 Lauren Tan
 - Copyright (c) 2026 Matt Pocock
+- Copyright (c) 2026 HumanLayer
+- Copyright (c) 2025 BMad Code, LLC
+- Copyright (c) 2025 Addy Osmani
+- Copyright (c) 2026 Rrezart Prebreza
+- Copyright (c) 2025 Jesse Vincent
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
@@ -135,7 +297,8 @@ SOFTWARE.
 
 ## Apache License 2.0
 
-Applies to the asd-ste100 source of `writing`. Its NOTICE reads:
+Applies to the anthropics/skills source of `agent` (Copyright 2026 Anthropic, PBC.), and to the asd-ste100 source of
+`writing` and the source of `crq gh notes`, whose NOTICE reads:
 
 ```text
 HumanLayer
