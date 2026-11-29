@@ -1,6 +1,6 @@
 ---
 name: writing
-description: Use when you write or review text that a person or an agent reads, such as a doc, a README, an AGENTS.md or CLAUDE.md, a glossary, a skill or agent instruction, or a PR body. Covers each sentence and its words, one mode per doc, and what each project doc holds. Lists each writing notes file and when to read it.
+description: Use when you write or review text that a person or an agent reads, such as a doc, a README, an AGENTS.md or CLAUDE.md, a glossary, a skill or agent instruction, a PR body, a commit message or a review comment. Covers each sentence and its words, one mode per doc, and what each project doc holds. Lists each writing notes file and when to read it.
 ---
 
 # Writing
