@@ -52,7 +52,7 @@ return RedisCacheManager.builder(writer).cacheDefaults(defaults).build();
 ## What Redis holds
 
 - Keep the system of record outside Redis. Use Redis as a cache or a queue in front of it, because a failover can
-  promote a replica that lacks recent writes.
+  make a replica primary before it has the newest writes.
 - Let the service start with Redis down and degrade the features that need it, because a hard boot dependency turns
   a Redis outage into a full outage.
 
