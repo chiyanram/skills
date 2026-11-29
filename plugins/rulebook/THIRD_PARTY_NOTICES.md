@@ -67,6 +67,17 @@ The notes copy no file. Their rules are written here, from the sources below; so
   rule (crq asks through NEEDS-HUMAN), the PR title and heading list, threads-only mode, the `watch-pr` script,
   Origin and Graphite, cloud verifiers, the flake rerun, and the agent merging.
 
+- Source: cursor/plugins, `pstack/skills/poteto-mode/playbooks/feature.md`,
+  `pstack/skills/poteto-mode/playbooks/pause-safely.md` and
+  `pstack/automations/benny/skills/reproduce-and-fix-issues/references/verify-existing-fix.md` (pstack)
+- Commit: d42aff08aa58965d2735c4ead61a9af82b89d0d0
+- Licence: MIT, Copyright (c) 2026 Lauren Tan
+- Changes: no file copied. From feature: the fan-out under the slices (blocking slices first, disjoint files in
+  parallel, shared files one after the other, why one builder) and one worker per slice, as the `crq-worker` agent.
+  From pause-safely: the files to read first and the traps found, in the report's `Next`. From verify-existing-fix:
+  run the bug on an existing fix and write no second one. Left out: the four todo items, the reasoning-level
+  choice, the `wip:` commit and the Slack flow.
+
 - Source: mattpocock/skills, `skills/engineering/setup-matt-pocock-skills/domain.md`,
   `skills/engineering/triage/SKILL.md`, `skills/engineering/domain-modeling/SKILL.md` and
   `skills/engineering/ask-matt/SKILL.md` with `PHASE-BOUNDARIES.md`

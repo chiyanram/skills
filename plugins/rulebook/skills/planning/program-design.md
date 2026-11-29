@@ -24,6 +24,9 @@ signatures, or its build slices and their proof, or when the build needs to chan
   measured before the change and the value that fails, because a perf claim with no baseline cannot fail.
 - Name for every slice the AC-n it delivers, and give every AC a slice, because an AC with no slice is found missing
   only after the build.
+- Write the fan-out under the slices: the slices that must land first, then the slices that can be built at the same
+  time because they touch disjoint files, each with its files, and the files two slices share, whose slices go one
+  after the other. When one builder is better, say why. Two builders that edit one file overwrite each other.
 - Plan each pull request within 400 changed lines and 15 files, generated files not counted, and make a slice past
   either limit its own ticket, because one writer and one review handle that size well. Count a moved line twice,
   its delete and its add, because the reviewer reads both sides.

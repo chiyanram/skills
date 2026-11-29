@@ -16,7 +16,7 @@ One developer, one machine, any ticket tracker. The person merges.
   3 grill      only what the ticket does not answer          STOP 1       grilling, grill.md
   4 spec       criteria a test decides; the design if the lane needs it   planning      STOP 2
   5 red test   the bug lane: one test that fails for the bug's reason     testing
-  6 build      slices, one evidence row per criterion                     code (verify notes)
+  6 build      slices by the design's fan-out, one evidence row per AC    code (verify notes)
   7 review     fresh reviewers, the lane's lens, at most 3 rounds         code (review-run notes)
   8 deslop     optional: the person types /toolbox:deslop                 deslop (toolbox)
   9 check      the lane's rung from docs/agents/checks.md                 the project's command
@@ -38,12 +38,17 @@ the table cannot say.
    file collide at merge; a PR closed without merge, or a ticket closed as declined, for the same change; a revert on
    the ticket's files (`git log --oneline --grep=Revert -- <files>`). In the bug lane, run the bug
    once and put its output under the criterion line, because a bug not reproduced can be fixed for the wrong reason.
+   When an open PR or a merged commit may already fix it, run the bug on that head too, and write no second fix while
+   that one holds, because two fixes for one bug collide.
    Assign the ticket to the person by the tracker file's assign line.
    Done when the lane and the flag from [lanes.md](lanes.md) are on the card.
 3. **Card.** Write the plan card as the session's todo list by [card.md](card.md). A new session rebuilds it from
    what is there now and redoes nothing done. Done when every stage is a line, pending or `n/a: <why>`.
 4. **Start agents.** Begin every helper or reviewer's kickoff with `Read <path>/worker.md before anything else.`,
    `<path>` this skill's folder, by [worker.md](worker.md). Done when each kickoff's first line is that line.
+   In the build, build the slices that land first, then start one `crq-worker` agent per independent slice, each in
+   its own worktree at the same SHA. Bring their commits onto the ticket's branch in the fan-out order, and run the
+   lane's rung on that head, because each worker saw only its own slice.
 5. **Run a stage.** Call its skill and read the status it ends with. On `done`, tick its card line with the path, link
    or count it wrote, and start the next stage in the same turn. On `blocked`, write the cause on the card and wait. On
    `needs-human`, stop and show its question. Keep intake, grill and spec in one context until the spec's approval (stop
