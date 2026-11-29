@@ -21,6 +21,12 @@ written in this repo has no source to name; it is listed under [Written here](#w
 - Changes: written here; it takes only the comment keep-list and the `MUST KILL` flag from comment-sicko, without its
   persona, and the "is the triggering state legitimate?" test from principle-fix-root-causes.
 
+- Source: cursor/plugins, `pstack/skills/no-comments/SKILL.md` (pstack)
+- Commit: d42aff08aa58965d2735c4ead61a9af82b89d0d0
+- Licence: MIT, Copyright (c) 2026 Lauren Tan
+- Changes: no file copied. It takes step 5, "offer the cheapest type, runtime, test or CI lint" for a constraint
+  comment, then encode and delete on a yes. Left out: the agent spawn, the reruns and the report format.
+
 ## explain-pr
 
 - Source: pbabu0192/pr-explain-skill, `SKILL.md`, `GUIDE.md` and `BUILDER.md` (its t2pr v1.24.2 copy)
@@ -110,6 +116,12 @@ written in this repo has no source to name; it is listed under [Written here](#w
 - Licence: MIT, Copyright (c) 2026 Lauren Tan
 - Changes: the judge is a different model wherever the harness offers one, not always another vendor; no model list
   from a Cursor file; candidates start by crq's worker notes; it verifies by code's verify notes.
+
+- Source: cursor/plugins, `pstack/skills/poteto-mode/playbooks/eval.md` (pstack)
+- Commit: d42aff08aa58965d2735c4ead61a9af82b89d0d0
+- Licence: MIT, Copyright (c) 2026 Lauren Tan
+- Changes: no file copied. It takes two of the blinding rules: no test words and no hint of other candidates in what a
+  candidate sees, and a judge that sees plain labels, never model names. Left out: the rest of the eval playbook.
 
 ## worktree-audit
 
