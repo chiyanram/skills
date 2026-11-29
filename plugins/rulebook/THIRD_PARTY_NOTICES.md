@@ -40,6 +40,14 @@ The skill copies no file. Its rules are written here, in our words, from the sou
 - Changes: no file copied. It takes the negation rule as "say the positive target", and the no-op test as "delete a
   sentence that changes no decision".
 
+## crq gh notes
+
+- Source: humanlayer/humanlayer, `.claude/skills/better-github-skill/SKILL.md` (its Gotchas list)
+- Commit: 8e1e3f159a78d7c81f6e1abc0dcc2e70d8828d48
+- Licence: Apache-2.0, Copyright (c) HumanLayer
+- Changes: `crq/gh.md` keeps ten of the gotchas, reworded as rules, and drops the bun scripts; the jq-file tip is
+  left out.
+
 ## chief-of-staff
 
 The skill copies no file. Its rules are written here, in our words, from the sources below.

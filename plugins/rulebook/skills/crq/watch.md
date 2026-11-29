@@ -2,7 +2,7 @@
 
 **You own the open PR until it is ready to merge. Clear it one round at a time, and stop where the person's call
 begins.** Read it once a PR is open: to move it to ready to merge, to answer its review threads, or for one status
-pass.
+pass. On GitHub, read [gh.md](gh.md) before the first `gh` call.
 
 ## Rules
 

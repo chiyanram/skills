@@ -1,7 +1,8 @@
 # PR readiness
 
 What a PR body holds before the person merges it, the extra items of a one-way door, and when a PR is ready. Read it
-when you write a PR body, check one before merge, or call a PR ready.
+when you write a PR body, check one before merge, or call a PR ready. On GitHub, read [gh.md](gh.md) before the first
+`gh` call.
 
 ## Rules
 

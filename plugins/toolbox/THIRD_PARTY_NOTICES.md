@@ -21,6 +21,14 @@ written in this repo has no source to name; it is listed under [Written here](#w
 - Changes: written here; it takes only the comment keep-list and the `MUST KILL` flag from comment-sicko, without its
   persona, and the "is the triggering state legitimate?" test from principle-fix-root-causes.
 
+## git-guardrails
+
+- Source: mattpocock/skills, `skills/misc/git-guardrails-claude-code/` (SKILL.md and `scripts/block-dangerous-git.sh`)
+- Commit: 321658273cb1d20b76026717d027d505790106d4
+- Licence: MIT, Copyright (c) 2026 Matt Pocock
+- Changes: written here from its list of commands that lose work; it uses settings.json deny rules in place of the
+  hook script, allows commit and push on a branch, and first checks the host's protection on the default branch.
+
 ## loop-me
 
 - Source: mattpocock/skills, `skills/in-progress/loop-me/SKILL.md` (in progress upstream)
@@ -83,6 +91,14 @@ written in this repo has no source to name; it is listed under [Written here](#w
 - Licence: MIT, Copyright (c) 2026 Lauren Tan
 - Changes: the judge is a different model wherever the harness offers one, not always another vendor; no model list
   from a Cursor file; candidates start by crq's worker notes; it verifies by code's verify notes.
+
+## worktree-audit
+
+- Source: cursor/plugins, `pstack/skills/poteto-mode/scripts/worktree-audit.sh` and `playbooks/worktree-cleanup.md` (pstack)
+- Commit: d42aff08aa58965d2735c4ead61a9af82b89d0d0
+- Licence: MIT, Copyright (c) 2026 Lauren Tan
+- Changes: the script reads Claude Code sessions in place of Cursor transcripts and drops the `origin` CLI; the skill
+  keeps the playbook's buckets and read-only audit, and prints removal commands in place of running them.
 
 ## Written here
 
