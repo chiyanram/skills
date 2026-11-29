@@ -13,9 +13,11 @@ shows makes agents slower and worse, not better. A short or empty result is a go
 
 ## 1. Read what is already written
 
-Read the root `AGENTS.md` and `CLAUDE.md`, the README, `CONTRIBUTING`, and the docs they link. Anything they already
+Read the root `AGENTS.md` and `CLAUDE.md`, the README, `CONTRIBUTING`, any review rubric (such as `REVIEW.md` or
+`docs/agents/code-checks.md`), and the docs they link. Anything they already
 say is never proposed again. Note which file holds the instructions: `AGENTS.md` when `CLAUDE.md` only imports it
-(`@AGENTS.md`), else whichever exists.
+(`@AGENTS.md`), else whichever exists. When only `CLAUDE.md` holds rules, propose moving them into `AGENTS.md` and
+leaving `@AGENTS.md` as the one line of `CLAUDE.md`, because every agent reads `AGENTS.md` and two copies drift.
 
 ## 2. Look for traps, with evidence
 
@@ -40,19 +42,31 @@ Ask at most three questions, one at a time, each with your recommended answer. A
 - What do you care about that the code does not show? Offer the codebase-health rule as the recommended answer: each
   change leaves the modules it touches no worse, and a change that would make one worse says so and proposes the
   refactor as its own ticket.
-- What has an agent got wrong here before?
+- What has an agent got wrong here before? Recommend the biggest repeated-fix cluster from step 2.
 
 ## 4. Propose
 
 Show a table: each proposed line, its evidence (`file:line`, a command's output, a commit), and why an agent would get
-it wrong without it. Drop any line that fails that test, and any generic advice ("write clean code"), and any rule a
-linter could enforce instead: say "make it a lint" for those.
+it wrong without it. Drop any line that fails that test, and any generic advice ("write clean code") the person did
+not choose in step 3, and any rule a linter could enforce instead: say "make it a lint" for those. List each written
+line that is now wrong as a "fix" row, with the evidence that it is stale, because a new line beside a stale one
+leaves the agent two answers.
+
+A find that is a review check only this project needs, such as "every endpoint writes an audit row", goes in a
+review rubric instead: the one the repo already has, else a proposed `docs/agents/code-checks.md` for code or
+`docs/agents/spec-checks.md` for specs, each a table of the project's sources of authority, highest first (such as
+its decision records, then `CONTRIBUTING.md`, then the code), then its checks. For a new file, propose the line in
+`docs/agents/domain.md` that names the file, because a reviewer reads a rubric only when that file names it, and
+`AGENTS.md` is read every turn while a check is needed only in a review.
 
 If nothing survives, say "nothing to add yet" and when to run again, such as when the first code lands.
 
 ## 5. Write, after a yes
 
 - Put the accepted lines in the file that holds the instructions, next to related text, or under `## Agent notes`
-  when nothing fits. Replace your own earlier block in place; never touch other text.
+  when nothing fits. Put accepted checks in the rubric file, and its line in `domain.md`; create either only after
+  the yes. Replace your own earlier block in place; never touch other text.
+- On a yes to the move, create `AGENTS.md` with the rules and leave `@AGENTS.md` as the one line of `CLAUDE.md`. On a
+  yes to a fix row, change that line.
 - Change no other file and do not commit. Tell the person it is ready to review, and that later lessons belong to
   `/correct` when a mistake repeats.
