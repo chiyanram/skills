@@ -112,6 +112,13 @@ with its `Source:`, `Commit:`, `Licence:` and changes, or write it here and list
 `## Written here`. Add its row to the [toolbox README](plugins/toolbox/README.md) and title the PR
 `feat(toolbox): …`.
 
+## Take from outside
+
+When a rule, a tool or a phrase comes from outside this repo, its licence decides the words. With a licence that
+permits it, keep the author's words where they fit, because chosen words carry the author's meaning and a paraphrase
+loses it. With no licence, take the idea only and write it in our own words. Either way, name the source in the
+plugin's `THIRD_PARTY_NOTICES.md`.
+
 ## Prove a skill change
 
 A skill change ships with proof that it is no worse: an eval run you can trust, with an approved baseline. Every run is
