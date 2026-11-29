@@ -9,6 +9,10 @@ build a change, before you call it ready, or when you check an implementer's evi
 - When the spec does not settle a point the code must decide, post it as an open question on the PR and stop; never
   guess an acceptance criterion, because a guessed criterion ships the wrong behaviour with passing tests. A test that
   fails and looks wrong is an open question too, not an edit to the test.
+- Within a slice, build one behaviour at a time: one test through the public interface, run and seen failing for the
+  stated reason, then the least code that passes it, then the next. Refactor only when all are green. Record each
+  red run, its command and failing line, in the slice's evidence row, because a test written after the code checks
+  what the writer imagined. A slice with nothing to drive says "no red: <why>".
 - Give each changed behaviour a test that fails when the change is reverted, because a test that passes either way
   proves nothing about the change. A refactor with no behaviour change names its pin instead (`planning`'s spec-review
   notes, refactor first).

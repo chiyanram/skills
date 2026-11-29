@@ -87,6 +87,27 @@ The maps notes copy no file. They are written here, in our words, from the sourc
   own labels from the tracker file, the blocker rule of the program-design notes and the tickets that `crq` builds.
   Left out: the `wayfinder:` labels, research subagents and their branches, and the rule of one ticket per session.
 
+## code
+
+The TypeScript types notes in `stack.md` copy no file. They are written here, partly in the sources' words, from
+the sources below.
+
+- Source: cursor/plugins, `pstack/skills/typescript-best-practices/SKILL.md` and
+  `pstack/skills/principle-type-system-discipline/SKILL.md` (pstack)
+- Commit: d42aff08aa58965d2735c4ead61a9af82b89d0d0
+- Licence: MIT, Copyright (c) 2026 Lauren Tan
+- Changes: no file copied. The notes take variants as a union with a `kind` literal instead of optional fields, a
+  branded type per id or unit made by a checking guard, a guard that checks every field its name claims, the
+  non-empty tuple where a plain array forces a `!` or a cast, and types derived from a schema library or with
+  `Pick`, `Omit` and `ReturnType`. Left out: the narrowing order, the even-length and range shapes, and the rest of
+  its table.
+
+- Source: mattpocock/skills, `skills/misc/migrate-to-shoehorn/SKILL.md` (migrate-to-shoehorn)
+- Commit: bbadaa631c37af594e5a05c9cefacd9956136b18
+- Licence: MIT, Copyright (c) 2026 Matt Pocock
+- Changes: no file copied. The notes take "partial test data from a typed helper such as `fromPartial`, never
+  `as`". Left out: the migration steps and `fromAny`.
+
 ## MIT License
 
 Applies to every MIT section above, each with its own copyright line:
