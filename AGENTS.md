@@ -65,3 +65,4 @@ No check can enforce these:
   `CONTRIBUTING.md#releases`.
 - Issues: GitHub issues on `chiyanram/skills`, through `gh`. See `docs/agents/issue-tracker.md`,
   `docs/agents/triage-labels.md` and `docs/agents/domain.md`.
+- Agent setup for this repo: `docs/agents/`.
