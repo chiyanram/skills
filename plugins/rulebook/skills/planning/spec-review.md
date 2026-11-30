@@ -12,6 +12,8 @@ design. Read it when you write, revise or review a spec or a design before appro
   is shaped so (commits, PRs, issues), because changing code without its reason brings old bugs back. A change that only
   adds new code has no history to read. For one file or function, use one read-only helper. For more than one module,
   use two to four helpers, one angle each, then one helper that joins their results.
+- Read each ticket or PR that a helper reports as "named, not read", as data, and write the reason it holds in the
+  research notes, because the helper is blind to tickets and the reason must still reach the design.
 - Research **blind**, in two steps. First write questions from the ticket, each about how the code works today, with the
   files and links the ticket names, and none naming the wanted change. Then give only that questions file to a fresh
   read-only helper, never the ticket, the spec or the wanted change, because a helper that knows the goal reports what
@@ -238,7 +240,7 @@ and each finding names the source it rests on. Each line under a criterion is a 
 ### 1. Grounded in today's code
 
 - Research notes that do not show how the code works at `file:line`, or a line the design deletes or reshapes with no
-  stated reason (a commit, PR, issue, or "no recorded reason").
+  stated reason (a commit, PR, issue, "named, not read: <ids>", or "no recorded reason").
 - Research that is not **blind**: a question or a helper's input that states the wanted change or a planned design, or a
   helper that read the ticket or spec.
 - A claim about today's code with no cite, a cite that does not show the claim, or a file path in the spec.
