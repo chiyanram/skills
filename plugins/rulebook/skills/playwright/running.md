@@ -49,6 +49,9 @@ export default defineConfig({
 - **Retries in CI only, and at most one.** A retry that passes marks the test flaky; `failOnFlakyTests` then fails
   the run, so a flake gets fixed and not hidden.
 - **One browser project** until a defect has shown up in only one browser. Each project runs every spec again.
+- **A narrow viewport is not a phone.** `viewport: { width: 390, height: 844 }` keeps a mouse pointer, so
+  `(pointer: coarse)` styles and touch code stay off. For a phone layout, add a project with a device profile
+  (`devices['iPhone 13']`) or `hasTouch: true`.
 
 ## Running from the CLI
 
@@ -89,6 +92,9 @@ Use `toHaveScreenshot` only for a defect a role or text check cannot see: layout
   operating system, in CI or in the same container image, with `--update-snapshots`; a baseline made on a laptop
   never matches Linux CI.
 - Mask what changes on its own: `mask: [page.getByTestId('clock')]`. Fix the clock and the data too.
+- Assert the screen's ready signal first, such as the loaded row, then take the snapshot. `toHaveScreenshot` stops
+  animations and waits for two equal frames, so a frozen spinner passes as stable. A raw `page.screenshot()` does not
+  stop animations: pass `animations: 'disabled'`.
 - Before a change you claim has no visual effect, make sure the screen has a baseline. If it has none, make one from
   the code before your edit, then run your change against it; do not commit that laptop baseline. With no baseline,
   the claim is a guess.

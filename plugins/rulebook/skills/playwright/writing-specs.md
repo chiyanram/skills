@@ -177,6 +177,8 @@ A test of the sign-in page itself, or of a signed-out user, opts out with
 - `expect.soft` keeps checking after a failure; use it for several facts of one outcome, never to let a test pass.
 - Give a non-obvious `expect` a message: `expect(locator, 'fine shown after a late return').toContainText(...)`.
 - For text a model produced, assert the fact with `toContainText` or a pattern, never the exact sentence.
+- For an exact colour, assert the computed style: `await expect(fine).toHaveCSS('color', 'rgb(179, 38, 30)')`. The
+  browser reports `rgb()`, so write the value that way.
 
 ## Time
 
@@ -198,6 +200,8 @@ instead of waiting for it.
   or run its sandbox locally. A spec that reaches the internet fails when that site does.
 - To test an outage, make the route fail (`route.abort()` or a 503) and assert what the user sees: a message, a
   retry button, no hang.
+- Cover each state a list can show: empty, loading, one item selected, and failed. Make empty and selected with test
+  data. For loading, hold our request in `page.route` until the spinner is asserted, then `route.continue()`.
 
 ## Page objects
 
