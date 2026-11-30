@@ -27,9 +27,8 @@ CLI the second.
    ```
 
    In GitHub Copilot CLI, run `copilot plugin marketplace add chiyanram/skills`, then `copilot plugin install` for
-   each plugin. Copilot CLI 1.0.117, the version checked, refuses the model's call to a skill marked
-   `disable-model-invocation: true`, as every toolbox skill is. An older Copilot CLI may load a toolbox skill without
-   it being typed.
+   each plugin. A Copilot CLI whose `copilot help skills` mentions `disable-model-invocation` refuses the model's
+   call to a toolbox skill. An older one may load a toolbox skill without it being typed.
 2. Paste this block into the file your agent reads for project instructions, so it loads the skills on a task that
    does not name them. In Claude Code, paste it into `CLAUDE.md`, or keep it in `AGENTS.md` and add the line
    `@AGENTS.md` to `CLAUDE.md`.
