@@ -221,6 +221,14 @@ The skill copies no file. Its rules are written here, from the sources below; so
   reaches SQL, a shell, `innerHTML` or a path, with permissions enforced in code. Left out: the OWASP LLM numbering
   and the RAG and token-cap items.
 
+- Source: addyosmani/agent-skills, `skills/constraint-driven-development/SKILL.md` (constraint-driven-development)
+- Commit: 39b723ceebf81474d0557c1fecd01eddab585563
+- Licence: MIT, Copyright (c) 2025 Addy Osmani
+- Changes: no file copied. `review.md` takes the floor guard from "Guard the bar itself": a script that reads the
+  diff and fails the moves that lower the bar, such as a deleted or skipped test, an assertion removed from a test
+  that stays, a new suppression and an empty `catch`. Left out: the CONSTRAINTS.md contract, the interview and its
+  default thresholds, the ratchet and the reference script.
+
 - Source: rrezartprebreza/spring-boot-skills, `skills/spring-boot-4/spring-security-jwt/SKILL.md`
 - Commit: b90c3dbd9699c0d0bfb81660c857ef58262168e6
 - Licence: MIT, Copyright (c) 2026 Rrezart Prebreza
