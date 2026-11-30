@@ -65,3 +65,33 @@ The whole picture, before and after:
 Before:  checkout ──order──▶ handler ──card──▶ payments (request waits up to 30 s)
 After:   checkout ──order──▶ handler ──job──▶ [new] queue ──job──▶ [new] worker ──card──▶ payments
 ```
+
+## The page
+
+`scripts/render.py` turns `explain.md` into `explain.html`. Write these forms, and the page draws them.
+
+- **Code card**: a fenced block whose info string is the language, then `path:first-last` at the head. The page shows
+  the file name, the line numbers and a link to those lines at the head commit. Copy the lines from the file at the
+  head, never from a diff hunk. Keep a card under about 25 lines; cut the rest with a `// …` line.
+
+  ````text
+  ```java src/main/java/shop/ChargeWorker.java:41-52
+  void run(Job job) {
+  ```
+  ````
+
+- **The marked part**: in a Mermaid picture, add `:::now` to the node this chapter adds or changes, such as
+  `W[worker]:::now`. The page draws it in the accent colour.
+- **Header**: the first lines are the title, then the link and `Head: <full sha>`. The page reads "Breaking for
+  callers", the numbered changes and the levels under Watch for into a card at the top.
+- **Quiz**: under Check yourself, each question is a numbered item with three task-list options, the right one `[x]`,
+  then a `<details>` block with the reason and its `path:line`. Give every option the same number of words, and move
+  the right one between questions, so the form gives no clue.
+
+  ```text
+  1. What would happen if the worker crashed after the charge?
+     - [ ] The order would be charged twice
+     - [x] The job would run again once
+     - [ ] The order would stay unpaid forever
+     <details><summary>Why</summary>The queue redelivers an unacked job (`worker.ts:30`).</details>
+  ```

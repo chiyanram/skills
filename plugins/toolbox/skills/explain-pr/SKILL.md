@@ -64,12 +64,12 @@ change under 400 changed lines; shorten the chapters first, never Watch for or T
 4. **What changes**: numbered, each title verb first, each with one "Before:" line and one "After:" line.
 5. **How the code does it**: one chapter per numbered change, in this order:
    - *Does*: one plain line.
-   - *Picture*: the whole picture again with this chapter's part marked `▶`, so the reader learns one map; another
-     view from [views.md](views.md) only when the change cannot show on that map.
+   - *Picture*: the last chapter's picture again, with this chapter's part added and marked, so the reader watches one
+     map assemble; another view from [views.md](views.md) only when the change cannot show on that map.
    - *Why not the simple way*: the simple way and the exact reason it fails, `stated` or `inferred`. Skip it when the
      change took the simple way.
-   - *Steps*: in run order, each a `path:line`..`line` range at the head and what those lines do and why. Put changed
-     contracts, schemas and config before the code that uses them.
+   - *Steps*: in run order, each a code card of a `path:line` range at the head (views.md, "The page"), then what those
+     lines do and why. Put changed contracts, schemas and config before the code that uses them.
    - *Proof*: the best evidence the change works: a screenshot, then a test run, then a test at its `path:line`, or
      "no test covers it".
    - *Cost*: what now behaves differently, or must be undone later.
@@ -83,12 +83,12 @@ change under 400 changed lines; shorten the chapters first, never Watch for or T
 
 ## 5. Save and reply
 
-- Write the whole explanation to `./prs/<name>-<n>/explain.md`, headed by the change's link and `Head: <sha>`, so the
-  reader can keep it, share it and come back to it.
+- Write the whole explanation to `./prs/<name>-<n>/explain.md`, headed by the change's link and `Head: <sha>`. After
+  each write to it, run `python3 <this skill>/scripts/render.py <explain.md> --open`: the reader's page, `explain.html`.
 - Write `./prs/<name>-<n>/sources.md`: each source read, one per line; then `## Prepared answers`, the newcomer
   questions the explanation does not answer, each with a short answer and its `path:line`; then `## Questions`, empty.
-- In chat, give the summary, the whole picture, the numbered changes each with its door and level, and the path to
-  `explain.md`. Then offer `learn` in one line, when it was not asked for.
+- In chat, give the summary, the numbered changes with their door and level, and the path to `explain.html`. When you
+  can publish a page, such as a Claude Artifact, publish `explain.html` and give its link. Offer `learn` if not asked.
 
 ## 6. Learn, only when asked
 
@@ -96,8 +96,8 @@ Add a `## Learn` section to `explain.md`:
 
 - **Concepts**: each pattern, library or platform feature likely new to the reader: a plain explanation, how this
   change uses it, the chapter it belongs to, and a primary source for the version the build resolves.
-- **Check yourself**: three to five "What would happen if …?" questions, each answer folded in a `<details>` block,
-  because recalling an answer teaches more than reading it.
+- **Check yourself**: three to five "What would happen if …?" questions, each a quiz (views.md, "The page"), because
+  recalling an answer teaches more than reading it.
 
 Then write `./prs/<name>-<n>/learning.md` with four headings, holding only what was new: New concepts, Decisions worth
 reusing, Repository knowledge to promote, Dead ends to avoid.
@@ -117,4 +117,4 @@ reusing, Repository knowledge to promote, Dead ends to avoid.
   asked.
 
 Done when every change has a chapter whose steps cite `path:line` at the recorded head, every reason is tagged, and
-`explain.md` and `sources.md` exist.
+`explain.md`, `explain.html` and `sources.md` exist.
