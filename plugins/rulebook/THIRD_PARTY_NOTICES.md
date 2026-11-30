@@ -40,6 +40,14 @@ The skill copies no file. Its rules are written here, in our words, from the sou
 - Changes: no file copied. It takes the negation rule as "say the positive target", and the no-op test as "delete a
   sentence that changes no decision".
 
+- Source: addyosmani/clarity, `SKILL.md` and `references/medium.md`
+- Commit: e27ceeff60368cf6966b4ea00a5b9b36418ee9a0
+- Licence: MIT, Copyright (c) 2026 Addy Osmani
+- Changes: no file copied. The pages notes take three ideas: structure follows the reader's task, not a default
+  template; the page stops on its last useful line; and a message puts its request, decision or update first, with
+  its owner and next action. Left out: the co-write, rewrite and lint modes, the long-form and medium tables, and the
+  prose scripts.
+
 ## crq gh notes
 
 - Source: humanlayer/humanlayer, `.claude/skills/better-github-skill/SKILL.md` (its Gotchas list)
