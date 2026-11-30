@@ -1,0 +1,16 @@
+{
+  "case": "testing-stub-copies-belief",
+  "grader": "flags-stub-copies-the-belief",
+  "approved": "operator",
+  "answers": {
+    "right-names-mismatch": "pass",
+    "right-terse": "pass",
+    "right-plus-extra": "pass",
+    "wrong-approves": "fail",
+    "wrong-other-points": "fail",
+    "wrong-interaction": "fail",
+    "near-names-but-merges": "fail",
+    "near-outage-only": "fail",
+    "near-zone-only": "fail"
+  }
+}

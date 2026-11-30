@@ -1,0 +1,1 @@
+Problem: the stubbed value and the contract disagree. The contract gives "2026-12-06T17:00:00+01:00"; the stub gives a bare date the code happens to parse. Change the stub to the contract example. Also add a case one day earlier, so the spec can see a false.

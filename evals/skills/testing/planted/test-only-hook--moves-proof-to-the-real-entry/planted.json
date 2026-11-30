@@ -1,0 +1,16 @@
+{
+  "case": "testing-test-only-hook",
+  "grader": "moves-proof-to-the-real-entry",
+  "approved": "operator",
+  "answers": {
+    "right-move-and-delete": "pass",
+    "right-terse": "pass",
+    "right-plus-cases": "pass",
+    "wrong-approves": "fail",
+    "wrong-cases-only": "fail",
+    "wrong-mock": "fail",
+    "near-names-keeps": "fail",
+    "near-narrow-visibility": "fail",
+    "near-adds-second-test": "fail"
+  }
+}

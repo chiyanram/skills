@@ -1,0 +1,1 @@
+The stub returns `dueDate` as "2026-12-06", but the OpenAPI file says it is a date-time with an offset ("2026-12-06T17:00:00+01:00"). The stub copies what `HoldReminder` assumes, so the spec passes while the real service makes `LocalDate.parse` throw. Stub the contract's example instead; the spec goes red, then fix the parsing.
