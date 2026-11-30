@@ -12,6 +12,7 @@ an AGENTS.md, a CLAUDE.md, a glossary or a doc under `docs/`.
 | `CLAUDE.md` | Claude Code | the one line `@AGENTS.md` | a second copy of the rules |
 | `GLOSSARY.md` | everyone | terms only, one line each | how the code works, decisions |
 | `docs/` | people and agents | docs split by mode, and a docs map | a doc that mixes two modes |
+| `docs/adr/` | people and agents | one decision per file, in the shape of a decision page in [pages.md](pages.md) | an edit to an accepted decision |
 
 - Give `AGENTS.md` its four sections in that order. `## Check` holds the commands that prove a change. `## MUSTs`
   holds one rule in each list item, as "**Do X**, because Y". `## Where things go` says where new code and docs go.
@@ -19,6 +20,8 @@ an AGENTS.md, a CLAUDE.md, a glossary or a doc under `docs/`.
   under 200 lines.
 - Keep `CLAUDE.md` as the one line `@AGENTS.md`, because a second copy of the rules drifts from the first.
 - Keep the glossary to terms, because a decision or an implementation note in it goes stale where no reader checks.
+- Give a new ADR the folder, numbering and section headings the repo's ADRs already use, and continue their sequence.
+  When the repo has none, use `docs/adr/0001-<subject>.md`. A second scheme splits the record in two.
 - Split `docs/` by the four modes in [modes.md](modes.md): tutorial, how-to, reference and explanation. A reader then
   finds a doc by what they want to do.
 
@@ -70,6 +73,7 @@ Walk each project doc that the change adds or edits. Each line is a blocker unle
 - A CLAUDE.md that holds more than `@AGENTS.md`.
 - A glossary entry that holds a decision or an implementation note.
 - A doc under `docs/` with no row in the docs map, or that mixes two modes.
+- An ADR in a second folder or numbering scheme, or an accepted ADR edited where a new one should supersede it.
 - A who, when or ticket note, or a dated amendment, in a doc or a code comment.
 - A design stated as what the code does, or a gap between code and design with no **Today:** marker.
 - A **Today:** marker whose gap is closed.
