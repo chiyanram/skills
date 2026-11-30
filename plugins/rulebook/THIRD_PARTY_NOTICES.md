@@ -48,6 +48,13 @@ The skill copies no file. Its rules are written here, in our words, from the sou
   its owner and next action. Left out: the co-write, rewrite and lint modes, the long-form and medium tables, and the
   prose scripts.
 
+- Source: addyosmani/agent-skills, `skills/documentation-and-adrs/SKILL.md` (documentation-and-adrs)
+- Commit: 39b723ceebf81474d0557c1fecd01eddab585563
+- Licence: MIT, Copyright (c) 2025 Addy Osmani
+- Changes: no file copied. The project-docs notes take "match the existing convention first": a new ADR continues
+  the folder, numbering and headings the repo already uses. Left out: the ADR template, the comment, API, README and
+  change-log sections, the prose review and the drift check.
+
 ## crq gh notes
 
 - Source: humanlayer/humanlayer, `.claude/skills/better-github-skill/SKILL.md` (its Gotchas list)
