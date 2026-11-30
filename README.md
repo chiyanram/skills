@@ -50,7 +50,9 @@ Then read the notes file that the skill names for your task.
 If the agent skips the skills, set `RULEBOOK_INDEX=1` in the `env` of `.claude/settings.json`: the plugin then prints
 the same block at the start of each session. `RULEBOOK_REPORT_RULES=1` prints
 [`hooks/report-rules.txt`](plugins/rulebook/hooks/report-rules.txt), the rules for replies a person reads.
-Update with `claude plugin marketplace update chiyanram`.
+A plugin changes only at a release, because each one sets a version and Claude Code updates on a new version. After a
+release, run `claude plugin marketplace update chiyanram`, then `claude plugin update rulebook@chiyanram` and
+`claude plugin update toolbox@chiyanram`.
 
 ## Use
 
