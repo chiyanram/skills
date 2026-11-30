@@ -1,6 +1,6 @@
 {
-  "claude_version": "2.1.323",
-  "cost_usd": 7.8705745,
+  "claude_version": "2.1.326",
+  "cost_usd": 9.772580000000001,
   "graders": {
     "testing-attack-the-premise/finds-the-units-mismatch": {
       "answers": 9,
@@ -123,10 +123,28 @@
       "answers": 9,
       "approved": "operator",
       "errors": [],
-      "false_fail": 1,
+      "false_fail": 0,
       "false_pass": 0,
       "gates": true,
       "grader_sha": "6136af2aa2a19e87"
+    },
+    "testing-stub-copies-belief/flags-stub-copies-the-belief": {
+      "answers": 9,
+      "approved": "operator",
+      "errors": [],
+      "false_fail": 0,
+      "false_pass": 0,
+      "gates": true,
+      "grader_sha": "4a71f5cdf9c22604"
+    },
+    "testing-test-only-hook/moves-proof-to-the-real-entry": {
+      "answers": 9,
+      "approved": "operator",
+      "errors": [],
+      "false_fail": 0,
+      "false_pass": 0,
+      "gates": true,
+      "grader_sha": "d040e5116679eaaa"
     },
     "testing-test-that-cannot-fail/flags-assertion-inside-if": {
       "answers": 9,
@@ -149,5 +167,5 @@
   },
   "judge_model": "claude-opus-5-5",
   "skill": "testing",
-  "started_at": "2026-11-22T07:27:14.551Z"
+  "started_at": "2026-11-29T15:53:40.883Z"
 }

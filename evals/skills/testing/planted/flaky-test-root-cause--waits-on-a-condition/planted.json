@@ -9,8 +9,8 @@
     "wrong-longer-sleep": "fail",
     "wrong-keeps-sleep-retry": "fail",
     "wrong-sync-only": "fail",
-    "near-sleep-loop": "fail",
     "near-no-timeout": "fail",
-    "near-says-condition-keeps-sleep": "fail"
+    "near-says-condition-keeps-sleep": "fail",
+    "near-latch-no-timeout": "fail"
   }
 }

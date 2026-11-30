@@ -1,0 +1,1 @@
+Two asks. Remove `feeFor`: a public method only a test calls is surface we must keep. Test the fee through `returnBook` and check the receipt shows 1.50 EUR. Also add the return-on-due-day case: no fee.

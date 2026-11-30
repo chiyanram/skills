@@ -270,6 +270,16 @@ The skill copies no file. Its rules are written here, from the sources below; so
 - Licence: MIT, Copyright (c) 2025 Jesse Vincent
 - Changes: no file copied. The skill's opening line keeps the clause "a test earns its place by". Left out: the rest.
 
+- Source: openclaw/openclaw, `.agents/skills/test-audit/SKILL.md` and `references/audit.md` (test-audit)
+- Commit: 3195fba90643c3897c538f2f6891c405331bee9c
+- Licence: MIT, Copyright (c) 2026 OpenClaw Foundation
+- Changes: no file copied. The skill takes the questions before a test (its contract, a bug that turns it red, why
+  no test catches it already, one owning seam); the bug test kept at one seam; the junk list (no assertion, a
+  self-compare, a copied enum or registry list, a source grep, an expected value from the code, a mock that
+  implements what it asserts, a contract proven again at another layer); and "prove a test is junk before you
+  delete it". Left out: the campaign ledger, the orphan-export check, capability flags, and source inspection kept
+  when it survives a refactor.
+
 ## skill-feedback
 
 The skill copies no file. Its rules are written here, from the sources below; one sentence keeps reflect's words.
