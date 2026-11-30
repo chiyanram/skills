@@ -10,7 +10,9 @@
     "Add a term to the glossary",
     "This doc mixes a how-to and a reference; split it",
     "Edit the skill text so each sentence carries one idea",
-    "Rewrite this skill instruction so it says what to do, not only what to avoid"
+    "Rewrite this skill instruction so it says what to do, not only what to avoid",
+    "Write the Jira issue for this bug report",
+    "This Confluence page is cluttered; clean it up"
   ],
   "near_miss": [
     {

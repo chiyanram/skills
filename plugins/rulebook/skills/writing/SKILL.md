@@ -1,6 +1,6 @@
 ---
 name: writing
-description: Use when you write or review text that a person or an agent reads, such as a doc, a README, an AGENTS.md or CLAUDE.md, a glossary, a skill or agent instruction, a PR body, a commit message or a review comment. Covers each sentence and its words, one mode per doc, and what each project doc holds. Lists each writing notes file and when to read it.
+description: Use when you write or review text that a person or an agent reads, such as a doc, a README, an AGENTS.md or CLAUDE.md, a glossary, a Jira issue or Confluence page, a skill or agent instruction, a PR body, a commit message or a review comment. Covers each sentence and its words, one mode per doc, and what each project doc holds. Lists each writing notes file and when to read it.
 ---
 
 # Writing
@@ -11,8 +11,9 @@ instruction on every run and does what the words say.
 ## The order
 
 1. **Name the reader.** Say who reads the text and what they do next. Done when you can name the reader.
-2. **Pick the mode.** For a doc under `docs/` or a README section, pick its mode by [modes.md](modes.md). Done when
-   you can name the mode, where one applies.
+2. **Pick the mode.** For a doc under `docs/` or a README section, pick its mode by [modes.md](modes.md); for a
+   tracker or wiki page, pick its kind by [pages.md](pages.md). Done when you can name the mode or the kind,
+   where one applies.
 3. **Place each fact.** Look up the file in [project-docs.md](project-docs.md). Done when each fact sits where
    `planning`'s writing-docs notes put it.
 4. **Write each sentence** by [sentences.md](sentences.md). Done when each sentence carries one idea.
@@ -79,6 +80,8 @@ The reader can check the second sentence and act on it.
 - A sentence: its length, voice and words, hedges, steps and lists, links, and words such as "it" and "only":
   [sentences.md](sentences.md).
 - A tutorial, a how-to, a reference or an explanation, and which mode a doc is: [modes.md](modes.md).
+- A ticket, a bug report, a decision page, a runbook, a design page, and a comment or status update on one:
+  [pages.md](pages.md).
 - A README, an AGENTS.md, a CLAUDE.md, a glossary, the `docs/` folder and its docs map, history notes and the
   **Today:** marker: [project-docs.md](project-docs.md).
 - A claim and its cite, a count, or the one file that owns a fact: `planning`'s writing-docs notes.
