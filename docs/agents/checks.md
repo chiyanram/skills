@@ -6,4 +6,4 @@
 | changed tests | python3 -m unittest tests.<module>       |
 | module        | none                                     |
 | smoke         | none                                     |
-| full gate     | make index && make lint && make test     |
+| full gate     | make check                               |
