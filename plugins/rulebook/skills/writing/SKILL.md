@@ -12,7 +12,8 @@ instruction on every run and does what the words say.
 
 1. **Name the reader.** Say who reads the text and what they do next. Done when you can name the reader.
 2. **Pick the mode.** For a doc under `docs/` or a README section, pick its mode by [modes.md](modes.md); for a
-   tracker or wiki page, pick its kind by [pages.md](pages.md). Done when you can name the mode or the kind.
+   tracker or wiki page, pick its kind by [pages.md](pages.md). Done when you can name the mode or the kind,
+   where one applies.
 3. **Place each fact.** Look up the file in [project-docs.md](project-docs.md). Done when each fact sits where
    `planning`'s writing-docs notes put it.
 4. **Write each sentence** by [sentences.md](sentences.md). Done when each sentence carries one idea.
