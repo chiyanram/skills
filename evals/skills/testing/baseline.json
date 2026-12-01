@@ -3,6 +3,7 @@
   "held_out": "evals/skills/testing/results/2026-11-29T191720-full-held-out.json",
   "recorded": "2026-11-30",
   "skill": "testing",
+  "skill_sha": "9765f31fce510b1c",
   "tune": [
     "evals/skills/testing/results/2026-11-30T024627-full-tune.json",
     "evals/skills/testing/results/2026-11-30T041728-full-tune.json"

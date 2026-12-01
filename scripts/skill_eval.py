@@ -11,8 +11,10 @@ two summaries made from different inputs.
 
   stage     copy the plugin, swap in a candidate skill, add one slice of the skill's cases; print the eval command
   summarize reduce one or more `claude plugin eval --json` results to a kept summary under evals/skills/<skill>/results/
-  baseline  record the full skill's tune rounds and held-out run as the skill's baseline, awaiting the operator
-  compare   set a candidate's summaries beside the baseline and say keep or drop; --rewrite lifts the size rule
+  baseline  record the full skill's tune rounds, held-out run and skill hash as the baseline, awaiting the operator
+  compare   set a candidate's summaries beside the baseline and say keep or drop; --rewrite lifts the size rule. A keep
+            is written to results/ with the candidate's skill hash, which the release gate accepts
+  accept    record the skill as it is now, changed with no new run (wording only), for the operator to sign
   planted   stage the planted answers, which check that each grader passes right answers and fails wrong ones
   planted-report  score one planted run against the gate
 """
@@ -60,6 +62,12 @@ def plugin_of(skill: str, plugins: Path = PLUGINS) -> Path:
 
 def skill_dir(skill: str, candidate: Path | None) -> Path:
     return candidate if candidate else plugin_of(skill) / "skills" / skill
+
+
+def skill_sha(folder: Path) -> str:
+    """One hash of every file in a skill folder, so a baseline or a compare names the exact skill it measured."""
+    files = sorted(f for f in folder.rglob("*") if f.is_file())
+    return hashlib.sha256("".join(f"{f.relative_to(folder)}:{sha(f)}\n" for f in files).encode()).hexdigest()[:16]
 
 
 def skill_words(folder: Path) -> int:
@@ -439,6 +447,10 @@ def main(argv: list[str]) -> int:
     p.add_argument("--rewrite", action="store_true",
                    help="the candidate changes what the skill teaches, so it may be larger than the baseline")
 
+    p = sub.add_parser("accept")
+    p.add_argument("skill")
+    p.add_argument("--why", required=True, help="why the change needs no new run, such as \"wording only: #433\"")
+
     p = sub.add_parser("planted")
     p.add_argument("skill")
     p.add_argument("--go", action="store_true", help="run the planted answers and report (real model calls)")
@@ -467,6 +479,7 @@ def main(argv: list[str]) -> int:
         folder = skill_dir(args.skill, args.candidate)
         summary = summarize([load(r) for r in args.result], args.skill, args.arm, args.slice, skill_words(folder),
                             conf, case_inputs(cases_dir(args.skill, args.slice)), cases_dir(args.skill, args.slice))
+        summary["skill_sha"] = skill_sha(folder)
         stamp = summary["started_at"][:19].replace(":", "")
         write(args.out or EVALS / args.skill / "results" / f"{stamp}-{args.arm}-{args.slice}.json", summary)
         for case, errors in sorted(summary["errors"].items()):
@@ -483,8 +496,18 @@ def main(argv: list[str]) -> int:
         rel = lambda p: str(Path(p).resolve().relative_to(ROOT))  # noqa: E731
         write(EVALS / args.skill / "baseline.json",
               {"skill": args.skill, "recorded": date.today().isoformat(), "approved": None,
+               "skill_sha": skill_sha(skill_dir(args.skill, None)),
                "tune": [rel(p) for p in args.tune], "held_out": rel(args.held_out) if args.held_out else None})
         print("the operator approves it by setting \"approved\" in a pull request")
+        return 0
+
+    if args.command == "accept":
+        path = EVALS / args.skill / "baseline.json"
+        baseline = load(path)
+        baseline.setdefault("accepted", []).append(
+            {"skill_sha": skill_sha(skill_dir(args.skill, None)), "why": args.why, "approved": None})
+        write(path, baseline)
+        print("the operator signs it by setting \"approved\" on that entry in a pull request")
         return 0
 
     if args.command == "planted":
@@ -515,6 +538,11 @@ def main(argv: list[str]) -> int:
                           load(args.held_out) if args.held_out else None, floor,
                           [load(p) for p in (args.full or [])], args.rewrite)
     print("\n".join(lines))
+    cand = load(args.tune)
+    if keep and cand.get("skill_sha"):
+        stamp = cand["started_at"][:19].replace(":", "")
+        write(EVALS / args.skill / "results" / f"{stamp}-compare.json",
+              {"skill": args.skill, "verdict": "keep", "skill_sha": cand["skill_sha"], "lines": lines})
     return 0 if keep else 1
 
 

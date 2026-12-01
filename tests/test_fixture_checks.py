@@ -4,7 +4,7 @@ import unittest
 from tests.support import FIXTURES, run_check
 
 CASES = {
-    "versions": (["good", "apart"], ["mismatch", "missing"]),
+    "versions": (["good", "apart"], ["listed", "missing"]),
     "links": (["good"], ["broken", "broken-after-nested-fence"]),
     "sizes": (["good"], ["root-too-long", "chain-over-32k"]),
     "plugin": (["good"], ["source-is-root", "root-is-a-plugin", "no-readme", "no-icon", "no-license"]),

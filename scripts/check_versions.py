@@ -1,4 +1,7 @@
-"""Each plugin carries one version: its marketplace entry and its plugin.json agree. Plugins version apart."""
+"""Each plugin carries one version, in its plugin.json; its marketplace entry carries none. Plugins version apart.
+
+Claude Code reads the manifest's version first, so a second copy in the marketplace entry can only drift from it.
+"""
 import json
 import sys
 from pathlib import Path
@@ -9,10 +12,11 @@ MARKETPLACE = Path(".claude-plugin/marketplace.json")
 def plugin_problems(root: Path, entry: dict) -> list[str]:
     where = f"{MARKETPLACE} plugins[{entry['name']}]"
     manifest = Path(entry["source"]) / ".claude-plugin" / "plugin.json"
-    listed, own = entry.get("version", ""), json.loads((root / manifest).read_text()).get("version", "")
-    found = [f"{place}: no version" for place, version in ((where, listed), (str(manifest), own)) if not version]
-    if listed and own and listed != own:
-        found.append(f"{where} says {listed} but {manifest} says {own}")
+    found = []
+    if "version" in entry:
+        found.append(f"{where}: has a version; keep it only in {manifest}")
+    if not json.loads((root / manifest).read_text()).get("version", ""):
+        found.append(f"{manifest}: no version")
     return found
 
 
