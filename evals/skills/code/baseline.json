@@ -1,8 +1,16 @@
 {
+  "accepted": [
+    {
+      "approved": null,
+      "skill_sha": "f4f534a6f0c71ef8",
+      "why": "wording only: redis.md gives the failover reason in our own words (#528)"
+    }
+  ],
   "approved": "operator",
   "held_out": "evals/skills/code/results/2026-11-29T100430-full-held-out.json",
   "recorded": "2026-11-29",
   "skill": "code",
+  "skill_sha": "eee98324b09e86f7",
   "tune": [
     "evals/skills/code/results/2026-11-29T070107-full-tune.json",
     "evals/skills/code/results/2026-11-29T074653-full-tune.json"

@@ -1,7 +1,7 @@
-"""Write one plugin's version into its marketplace entry and its plugin.json.
+"""Write one plugin's version into its plugin.json.
 
 semantic-release runs it in its prepare step, once per plugin (release.config.mjs). It edits the `"version"` value in
-place, so the rest of each file keeps its formatting, then reads the files back to prove only that plugin moved.
+place, so the rest of the file keeps its formatting, then reads every manifest back to prove only that plugin moved.
 """
 import argparse
 import json
@@ -12,39 +12,31 @@ from pathlib import Path
 MARKETPLACE = Path(".claude-plugin/marketplace.json")
 SEMVER = re.compile(r"^\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?$")
 VERSION_FIELD = re.compile(r'("version"\s*:\s*")[^"]*(")')
-ENTRY = re.compile(r"\{[^{}]*\}")
 
 
-def listed(root: Path) -> dict[str, dict]:
-    return {e["name"]: e for e in json.loads((root / MARKETPLACE).read_text()).get("plugins", [])}
+def manifests(root: Path) -> dict[str, Path]:
+    entries = json.loads((root / MARKETPLACE).read_text()).get("plugins", [])
+    return {e["name"]: root / e["source"] / ".claude-plugin" / "plugin.json" for e in entries}
 
 
-def set_text(text: str, version: str, plugin: str | None = None) -> str | None:
-    """`text` with the version set: of the entry named `plugin`, or of the whole file. None when there is none."""
-    for match in ENTRY.finditer(text) if plugin else [re.match(r"[\s\S]*", text)]:
-        if plugin and plugin not in re.findall(r'"name"\s*:\s*"([^"]*)"', match.group(0)):
-            continue
-        edited, count = VERSION_FIELD.subn(rf"\g<1>{version}\g<2>", match.group(0), count=1)
-        if count:
-            return text[:match.start()] + edited + text[match.end():]
-    return None
+def versions(root: Path) -> dict[str, str | None]:
+    return {name: json.loads(path.read_text()).get("version") for name, path in manifests(root).items()}
 
 
 def set_version(root: Path, version: str, plugin: str) -> list[str]:
     if not SEMVER.match(version):
         return [f"`{version}` is not a semantic version such as 1.2.3"]
-    before = {name: entry.get("version") for name, entry in listed(root).items()}
+    before = versions(root)
     if plugin not in before:
         return [f"{MARKETPLACE}: no plugin `{plugin}`; plugins are {', '.join(before)}"]
-    manifest = root / listed(root)[plugin]["source"] / ".claude-plugin" / "plugin.json"
-    for path, scope in ((root / MARKETPLACE, plugin), (manifest, None)):
-        text = set_text(path.read_text(), version, scope)
-        if text is None:
-            return [f"{path}: no version field to set for `{plugin}`"]
-        path.write_text(text)
-    after = {name: entry.get("version") for name, entry in listed(root).items()}
-    if after != {**before, plugin: version} or json.loads(manifest.read_text()).get("version") != version:
-        return [f"versions are {after} and {manifest} says {json.loads(manifest.read_text()).get('version')}"]
+    manifest = manifests(root)[plugin]
+    text, count = VERSION_FIELD.subn(rf"\g<1>{version}\g<2>", manifest.read_text(), count=1)
+    if not count:
+        return [f"{manifest}: no version field to set for `{plugin}`"]
+    manifest.write_text(text)
+    after = versions(root)
+    if after != {**before, plugin: version}:
+        return [f"versions are {after}, expected only `{plugin}` to move to {version}"]
     return []
 
 

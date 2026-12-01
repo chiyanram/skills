@@ -63,6 +63,10 @@ jobs:
             fi
           done
 
+      # A CORE skill ships only as the text its eval proof measured or the operator signed.
+      - name: Release gate
+        run: python3 scripts/check_release_gate.py .
+
       - name: Install release tooling
         run: npm ci --no-fund --no-audit
 

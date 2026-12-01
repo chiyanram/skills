@@ -128,7 +128,7 @@ tiers, the rules for a run and the commands are in [evals/skills/README.md](eval
 ## Releases
 
 A merge to `main` runs the checks only. Releases are manual: `gh workflow run release.yml --ref main` runs the
-checks, then semantic-release. The squash-merged PR title decides the release.
+checks, then the release gate, then semantic-release. The squash-merged PR title decides the release.
 
 | commit | release | use it when |
 |---|---|---|
@@ -139,9 +139,16 @@ checks, then semantic-release. The squash-merged PR title decides the release.
 | any type with scope `research`, `review` or `repo` | none | design work, even when it is a `feat` |
 | `feat(toolbox)`, `fix(toolbox)`, `feat(toolbox)!` | the toolbox only | a tool is added, changed or removed |
 
-Each plugin releases on its own line, so a pull request changes one plugin. A release sets that plugin's version
-(`scripts/set_version.py`), writes its changelog, tags `<plugin>--v<version>` and creates a GitHub release. Preview the
-next one with `GITHUB_TOKEN=<token> npm run release:preview` (`RELEASE_PLUGIN=toolbox` for the toolbox).
+Each plugin releases on its own line, so a pull request changes one plugin. A release sets that plugin's version in its
+`plugin.json`, the only place a version lives (`scripts/set_version.py`), writes its changelog, tags
+`<plugin>--v<version>` and creates a GitHub release. Preview the next one with
+`GITHUB_TOKEN=<token> npm run release:preview` (`RELEASE_PLUGIN=toolbox` for the toolbox). A project that must not move
+pins a release by its tag, such as `rulebook--v1.0.0`.
+
+The release gate (`scripts/check_release_gate.py`) stops a release while a CORE skill differs from the text its proof
+covers. Clear it in one of three ways, each in a pull request: record a new baseline; commit the keep that
+`skill_eval.py compare` writes; or, for a wording-only change, run `skill_eval.py accept <skill> --why "..."` and
+have the operator set `approved` on the entry it adds.
 
 ## Troubleshooting
 
@@ -154,6 +161,7 @@ next one with `GITHUB_TOKEN=<token> npm run release:preview` (`RELEASE_PLUGIN=to
 | `check_words.py` fails a word | rewrite the sentence with the plain word; a word in a code span or fence does not count |
 | `check_history.py` fails a line you added | say what and why; the PR and git log keep who, when and the issue |
 | `check_comments.py` fails a file | say it in code or the module docstring; after you delete comments, run `python3 scripts/check_comments.py --shrink` |
+| the release stops at the release gate | a CORE skill changed since its proof; clear it as [Releases](#releases) says |
 | the release fails with `RELEASE_TOKEN is not set` | add a repository secret `RELEASE_TOKEN`: the owner's token with Contents read and write |
 
 ## Code of conduct

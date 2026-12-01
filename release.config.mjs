@@ -50,7 +50,7 @@ export function releaseConfig(plugin) {
       [
         '@semantic-release/git',
         {
-          assets: [settings.changelogFile, '.claude-plugin/marketplace.json', `plugins/${plugin}/.claude-plugin/plugin.json`],
+          assets: [settings.changelogFile, `plugins/${plugin}/.claude-plugin/plugin.json`],
           message: `chore(release): ${plugin} \${nextRelease.version} [skip ci]\n\n\${nextRelease.notes}`,
         },
       ],

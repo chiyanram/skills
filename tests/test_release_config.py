@@ -146,7 +146,7 @@ class ReleaseConfigTest(unittest.TestCase):
                 assets = set(plugin_options(config, "@semantic-release/git")["assets"])
                 changelog = plugin_options(config, "@semantic-release/changelog")["changelogFile"]
                 manifest = f"{entry['source'].removeprefix('./')}/.claude-plugin/plugin.json"
-                self.assertLessEqual({MARKETPLACE, manifest, changelog}, assets)
+                self.assertLessEqual({manifest, changelog}, assets)
 
     def test_should_keep_the_changelog_title_the_file_starts_with(self):
         for plugin in PLUGINS:
@@ -163,7 +163,9 @@ class ReleaseConfigTest(unittest.TestCase):
             for entry in self.entries:
                 source = entry["source"].removeprefix("./")
                 shutil.copytree(ROOT / source / ".claude-plugin", root / source / ".claude-plugin")
-            before = {e["name"]: e["version"] for e in self.entries}
+            manifest = lambda e: root / e["source"].removeprefix("./") / ".claude-plugin" / "plugin.json"  # noqa: E731
+            read = lambda: {e["name"]: json.loads(manifest(e).read_text())["version"] for e in self.entries}  # noqa: E731
+            before = read()
             for entry in self.entries:
                 command = plugin_options(self.configs[entry["name"]], "@semantic-release/exec")["prepareCmd"]
                 args = command.replace("${nextRelease.version}", "9.9.9").split()
@@ -171,7 +173,7 @@ class ReleaseConfigTest(unittest.TestCase):
                 result = subprocess.run([sys.executable, str(ROOT / args[1]), *args[2:]], cwd=root,
                                         capture_output=True, text=True)
                 self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
-                after = {e["name"]: e["version"] for e in json.loads((root / MARKETPLACE).read_text())["plugins"]}
+                after = read()
                 self.assertEqual(after, {**before, entry["name"]: "9.9.9"})
                 before = after
 
