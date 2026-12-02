@@ -73,5 +73,8 @@ A review rubric file is the project's own: a table of its sources of authority, 
 then `CONTRIBUTING.md`, then this rulebook), and the checks only this project needs. A
 review walks its rulebook criteria first, then that file.
 
-A rung the project does not have says `none`. The lane that needs it then runs the next rung up and says so on the
-card.
+A rung only checks and never writes. Run a generator, such as a formatter or an index builder, before the gate, never
+inside a rung, because a rung that writes can pass a head that CI fails.
+
+A rung the project does not have says `none`. The lane that needs it then runs the next rung up and says so in the
+todo list.
