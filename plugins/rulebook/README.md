@@ -41,7 +41,7 @@ beside it for what only some runs need, and Good / Bad pairs only where a model'
 | [playwright](skills/playwright/SKILL.md) | write, run, fix or review a Playwright end-to-end or smoke spec: locators, waits, sign-in, fixtures, config, CI, traces, flakes |
 | [code](skills/code/SKILL.md) | write, change or review production code: where logic goes, types, errors, names, comments; Java, Spring, JPA, Angular, concurrency, jobs, Redis, HTTP APIs and security in its notes |
 | [agent](skills/agent/SKILL.md) | write or review code that calls a model or runs an agent: adapter, tool loop, context, guards, GenAI spans, evals, budgets |
-| [skill-feedback](skills/skill-feedback/SKILL.md) | end a session and want its skill failures filed as issues for this repo |
+| [retro](skills/retro/SKILL.md) | look back over sessions: a scrubbed report of what each skill did and why it stopped, with ranked findings; files only on your word (typed: `/rulebook:retro`) |
 | [migrations](skills/migrations/SKILL.md) | write or review a database migration |
 | [obs](skills/obs/SKILL.md) | write or review a log call, a metric or a trace |
 | [planning](skills/planning/SKILL.md) | write or review a spec, its acceptance criteria, a design or a diagram |

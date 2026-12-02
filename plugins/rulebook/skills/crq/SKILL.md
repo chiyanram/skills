@@ -81,7 +81,7 @@ What ran @SHA   the commands and their results, at the pushed commit
 Open questions  each with its decider
 Deviations      each change from the approved design, with why
 Follow-ups      each ticket filed
-Learnings       what a skill got wrong or lacked, for skill feedback
+Learnings       what a skill got wrong or lacked, for the retro
 Next            the next playbook or the person's one step, the files to read first, and any trap found
 ```
 
