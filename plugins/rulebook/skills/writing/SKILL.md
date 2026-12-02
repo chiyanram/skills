@@ -31,6 +31,8 @@ instruction on every run and does what the words say.
   positive target beside it.
 - Write the real name of the symbol, file, flag or command, because the reader searches for that name.
 - Name the mechanism or give the number, because a vague claim gives the reader nothing to check.
+- In a usage doc, state a tool's behaviour by a check the reader can run, such as a help line or a flag, not by the
+  version you tested, because a version dates and the reader cannot tell whether theirs is newer.
 - Sometimes a rule would drop a condition, give an "it" two readings, or rename a term the reader searches for. Then
   keep the sentence, and name the rule you skipped in the PR body.
 - Leave compliant text alone. A rewrite keeps every condition, number and scope word of the text it replaces. A
@@ -99,6 +101,7 @@ Walk every line of text that the change adds or edits. Each line is a blocker un
   prompt, such as "Write clear code" or "Be careful".
 - A rewrite of text that followed these rules already.
 - A vague claim where the text could name the mechanism, the symbol or the number.
+- A usage line that pins a tool's behaviour to the version tested, with no check the reader can run.
 - A new line where an existing rule could be cut, merged or sharpened, or two rules that pull apart.
 - A rule written for one incident that does not read as obvious without it. (warning)
 - MUST, NEVER or capitals on a rule that is not an invariant, or a rule added to hold back another one.
