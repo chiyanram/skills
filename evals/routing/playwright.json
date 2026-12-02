@@ -42,8 +42,8 @@
       "owner": "code"
     },
     {
-      "prompt": "Which lane and phases does this change take to merge?",
-      "owner": "crq"
+      "prompt": "Review this Spring controller for error handling before merge",
+      "owner": "code"
     }
   ]
 }

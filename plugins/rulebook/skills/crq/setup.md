@@ -1,7 +1,8 @@
 # Setup
 
-The first `/crq` in a repo writes three short files under `docs/agents/`, so every later run knows the tracker, the
-checks and the words of the domain. Read it when `docs/agents/checks.md` is missing.
+Optional. Write the project's facts down for later runs, as three short files under `docs/agents/`: the tracker, the
+checks and the words of the domain. Read it only when the person says "save it". Without these files, crq reads the
+project as it is and asks for a missing fact once.
 
 ## Steps
 
@@ -14,11 +15,10 @@ checks and the words of the domain. Read it when `docs/agents/checks.md` is miss
    2. Which commands run the unit tests, one module, the smoke test and the full gate?
    3. Where do the glossary, the decision records and the coding standards live?
 3. Run the tracker's read command on one real ticket. When it fails (not logged in, no CLI, no access), stop and
-   give the cause, because every later stage reads the ticket.
+   give the cause, because every later step reads the ticket.
 4. Write the three files in the shapes below, and one line, "Agent setup for this repo: `docs/agents/`.", in
-   `AGENTS.md`. When only `CLAUDE.md` exists, move its rules into a new `AGENTS.md` with that line, and leave
-   `@AGENTS.md` as the one line of `CLAUDE.md`, because a second copy of the rules drifts. When neither exists,
-   create `AGENTS.md` with that line. Show them, and commit only on the person's yes.
+   `AGENTS.md`, or in `CLAUDE.md` when only that exists. Move no rule from one file to the other, because the
+   person's files are theirs. Show them, and commit only on the person's yes.
 
 ## Shapes
 

@@ -34,7 +34,7 @@ beside it for what only some runs need, and Good / Bad pairs only where a model'
 
 | skill | read it when you |
 |---|---|
-| [crq](skills/crq/SKILL.md) | take a ticket to a pull request: its lane, its stages and stops, its plan card, resuming it, PR readiness |
+| [crq](skills/crq/SKILL.md) | take one ticket to a pull request by one short playbook: feature, bug fix, small, proposal, prototype, map, PR ready (typed: `/crq`) |
 | [grilling](skills/grilling/SKILL.md) | want a plan, decision or idea questioned in rounds until you share an understanding |
 | [chief-of-staff](skills/chief-of-staff/SKILL.md) | want to know where you are across all your open work in every repo you list, what waits on you, and the one next move |
 | [testing](skills/testing/SKILL.md) | choose, write or review a test: where it goes, which cases, junk tests, mutation testing; Spock, ITs and model calls in its notes |

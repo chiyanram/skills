@@ -30,10 +30,6 @@
       "owner": "planning"
     },
     {
-      "prompt": "Which lane is this change in, and what phase comes next before merge?",
-      "owner": "crq"
-    },
-    {
       "prompt": "Write a Spock spec for this service class",
       "owner": "testing"
     },
@@ -44,6 +40,10 @@
     {
       "prompt": "Write a design and work item for the refund feature before the code",
       "owner": "planning"
+    },
+    {
+      "prompt": "Rename the column and backfill it in a database migration",
+      "owner": "migrations"
     }
   ]
 }

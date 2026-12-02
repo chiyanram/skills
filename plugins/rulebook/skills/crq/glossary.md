@@ -10,14 +10,14 @@ When you reach for a word under "avoid", use the term instead. A check fails a c
 | **ticket tracker** | where tickets live, named in `docs/agents/issue-tracker.md` | issue tracker, project board | — |
 | **ticket** | one tracked piece of work | issue (for a ticket), story | story, stories |
 | **PR** | a pull request | MR, merge request | MR, merge request |
-| **lane** | which stages a change gets, by its kind: feature, bug, tests only, docs only, or config or command | size, type, category | — |
+| **lane** | which playbook a change gets, by its kind: feature, bug, tests only, docs only, or config or command | size, type, category | — |
 | **one-way-door flag** | the mark on any lane for a change to stored data, a schema, a public contract or a deploy; it adds the yes per irreversible step and the readiness items | one-way-door lane | — |
-| **stage** | one step of crq's flow, done by one skill: intake, grill, spec, red test, build, review, deslop, check, PR, watch, report | phase, step | — |
-| **status** | how a stage ends: `done`, `blocked` or `needs-human` | outcome, result | — |
-| **stop** | one of the four points where crq waits for the person | gate (for a stop), checkpoint | — |
+| **playbook** | one short path crq picks for a ticket by its lane, with its own steps and stops: feature, bug-fix, small, proposal, prototype, map, pr-ready | pipeline, flow, route | — |
+| **idea** | a change with no ticket yet; crq takes it from the conversation, restates it, and goes on only on the person's yes | request (for this) | — |
+| **stop** | one of the points where a playbook waits for the person | gate (for a stop), checkpoint | — |
 | **grill record** | one ticket comment per grill round: Settled (each answer quoted), Still open (each with its decider), and glossary and ADR gaps | grill notes, grill log | — |
-| **plan card** | the session's todo list of each stage, ticked, pending or skipped with `n/a: <why>`; a new session rebuilds it from the branch, the PR and the ticket | checklist, status comment | — |
 | **grill round** | every question whose prerequisites are settled, asked at once, each with a recommended answer | — | — |
+| **prototype branch** | `prototype/<name>`, throwaway variants that answer one look-or-feel question; never merged | spike | — |
 | **approval** | the person's words that release the build, quoted in the PR body with the commit of the spec they approved; a later edit to the spec needs it again; an agent never approves | sign-off | — |
 | **spec** | the approved contract: the intent, the ACs, a link to the design or `none`, and what is out of scope | requirements, story (for this file) | story, stories, requirements |
 | **AC** | one acceptance criterion in the spec, named AC-n, decidable by a test | requirement, condition | — |
