@@ -134,7 +134,7 @@ checks, then the release gate, then semantic-release. The squash-merged PR title
 |---|---|---|
 | `feat(<domain>): …` | minor | a new rule or skill |
 | `fix(<domain>): …` | patch | a shipped rule, example or check says something wrong |
-| `feat(<domain>)!: …`, or a `BREAKING CHANGE:` footer | major | a rule is removed or reversed, or a skill is renamed or removed |
+| `feat(<domain>)!: …`, or a `BREAKING CHANGE:` footer | minor in the beta (0.x), major after | a rule is removed or reversed, or a skill is renamed or removed |
 | `docs`, `chore`, `test`, `ci`, `build`, `refactor`, `style` | none | anything that does not change what ships |
 | any type with scope `research`, `review` or `repo` | none | design work, even when it is a `feat` |
 | `feat(toolbox)`, `fix(toolbox)`, `feat(toolbox)!` | the toolbox only | a tool is added, changed or removed |
@@ -143,7 +143,10 @@ Each plugin releases on its own line, so a pull request changes one plugin. A re
 `plugin.json`, the only place a version lives (`scripts/set_version.py`), writes its changelog, tags
 `<plugin>--v<version>` and creates a GitHub release. Preview the next one with
 `GITHUB_TOKEN=<token> npm run release:preview` (`RELEASE_PLUGIN=toolbox` for the toolbox). A project that must not move
-pins a release by its tag, such as `rulebook--v1.0.0`.
+pins a release by its tag, such as `rulebook--v0.1.0`.
+
+Both plugins are in beta, from 0.1.0: a breaking change releases a minor (`release.config.mjs`, `BREAKING`), so a
+project that pins a beta release pins its exact tag.
 
 The release gate (`scripts/check_release_gate.py`) stops a release while a CORE skill differs from the text its proof
 covers. Clear it in one of three ways, each in a pull request: record a new baseline; commit the keep that

@@ -22,18 +22,19 @@ PLUGINS = ("rulebook", "toolbox")
 MATRIX = {
     "feat(crq): a rule": ("minor", None),
     "fix(testing): a wrong example": ("patch", None),
-    "feat(crq)!: rename a rule id": ("major", None),
+    "feat(crq)!: rename a rule id": ("minor", None),
     "feat: no scope": ("minor", None),
     "feat(research): design work": (None, None),
     "docs(repo): an adr": (None, None),
+    "feat(research)!: design work": (None, None),
     "feat(toolbox): a tool": (None, "minor"),
     "fix(toolbox): a tool's step": (None, "patch"),
-    "feat(toolbox)!: drop a tool": (None, "major"),
+    "feat(toolbox)!: drop a tool": (None, "minor"),
     "feat(crq): a rule\n\n**Breaking change:** no. Nothing breaks.": ("minor", None),
     "fix(testing): an example\n\nBreaking change: no": ("patch", None),
     "feat(toolbox): a tool\n\n**Breaking change:** no.": (None, "minor"),
-    "feat(crq): drop a rule\n\nBREAKING CHANGE: rule GA3 is removed.": ("major", None),
-    "feat(toolbox): drop a tool\n\nBREAKING-CHANGE: /x is gone.": (None, "major"),
+    "feat(crq): drop a rule\n\nBREAKING CHANGE: rule GA3 is removed.": ("minor", None),
+    "feat(toolbox): drop a tool\n\nBREAKING-CHANGE: /x is gone.": (None, "minor"),
 }
 
 LOAD = """

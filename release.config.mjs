@@ -4,15 +4,18 @@
 // Design work never releases and is not listed in the notes, even as a feat or fix. commit-analyzer keeps the highest
 // release among matching rules, and a later `false` beats an earlier one, so the toolbox catch-all comes first: every
 // commit is "no release" unless a toolbox-scoped rule below raises it.
+// Beta: while a plugin's version is 0.x, a breaking change releases a minor, so a `feat!` does not end the beta. To
+// leave the beta, make BREAKING 'major' and release 1.0.0 with a `BREAKING CHANGE:` footer.
 import { parserOpts } from './scripts/release_parser.mjs'
 import { releaseNotes } from './scripts/release_notes.mjs'
 
 const DESIGN_SCOPES = ['research', 'review', 'repo']
 const DESIGN = DESIGN_SCOPES.map((scope) => ({ scope, release: false }))
+const BREAKING = 'minor'
 
 const TOOLBOX_ONLY = [
   { release: false },
-  { breaking: true, scope: 'toolbox', release: 'major' },
+  { breaking: true, scope: 'toolbox', release: BREAKING },
   { revert: true, scope: 'toolbox', release: 'patch' },
   { type: 'feat', scope: 'toolbox', release: 'minor' },
   { type: 'fix', scope: 'toolbox', release: 'patch' },
@@ -21,7 +24,7 @@ const TOOLBOX_ONLY = [
 
 const PLUGINS = {
   rulebook: {
-    releaseRules: [...DESIGN, { scope: 'toolbox', release: false }],
+    releaseRules: [{ breaking: true, release: BREAKING }, ...DESIGN, { scope: 'toolbox', release: false }],
     keep: (scope) => scope !== 'toolbox' && !DESIGN_SCOPES.includes(scope),
     changelogFile: 'CHANGELOG.md',
     changelogTitle:
