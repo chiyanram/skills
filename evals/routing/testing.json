@@ -33,16 +33,16 @@
       "owner": "obs"
     },
     {
-      "prompt": "Which lane and phases does this change take to merge?",
-      "owner": "crq"
-    },
-    {
       "prompt": "Design the Spring configuration for the model client",
       "owner": "code"
     },
     {
       "prompt": "Write a Playwright smoke spec for the checkout page",
       "owner": "playwright"
+    },
+    {
+      "prompt": "Write the README section that explains how to run the service",
+      "owner": "writing"
     }
   ]
 }

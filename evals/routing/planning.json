@@ -24,10 +24,6 @@
       "owner": "testing"
     },
     {
-      "prompt": "Take this change from request to merge",
-      "owner": "crq"
-    },
-    {
       "prompt": "Write the migration for the refunds table",
       "owner": "migrations"
     },

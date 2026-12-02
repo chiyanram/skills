@@ -105,6 +105,32 @@ The notes copy no file. Their rules are written here, from the sources below; so
   intake, grill and spec in one context. Left out: triage labels and states, `.out-of-scope/`, the lazy glossary
   writes and `/clear` between tickets.
 
+## crq playbooks
+
+The playbooks copy no file. Their shape and rules are written here, in our words, from the sources below.
+
+- Source: cursor/plugins, `pstack/skills/poteto-mode/SKILL.md` (Playbooks) and
+  `pstack/skills/poteto-mode/playbooks/` (pstack)
+- Commit: d42aff08aa58965d2735c4ead61a9af82b89d0d0
+- Licence: MIT, Copyright (c) 2026 Lauren Tan
+- Changes: no file copied. From poteto-mode: one typed entry that matches the task to a short playbook, copies its
+  steps into the todo list, and runs it in the chat; each playbook a "You own" line, a few steps that point to
+  skills, and a reply. Left out: the 22 playbook titles, figure-it-out, the Cursor tools and the principles index.
+
+- Source: addyosmani/agent-skills, `.claude/commands/build.md` and `.claude/commands/spec.md`
+- Commit: e997ac5b9a74eab332d5e9793bb38a38c8cfdd74
+- Licence: MIT, Copyright (c) Addy Osmani
+- Changes: no file copied. From build: a hedged answer is not approval, a clean `git status` before work, and staging
+  only the files a step touched. Left out: the `auto` mode, `SPEC.md` and `tasks/` files, and the persona fan-out.
+
+- Source: mattpocock/skills, `skills/engineering/ask-matt/SKILL.md`, `skills/engineering/wayfinder/SKILL.md` and
+  `skills/engineering/prototype/SKILL.md`
+- Commit: fe3b143
+- Licence: MIT, Copyright (c) 2026 Matt Pocock
+- Changes: no file copied. From ask-matt: a small change built in the same conversation, and a map that ends in a
+  spec, never in code. From wayfinder: the destination first, a breadth-first grill, one decision per session. From
+  prototype: throwaway variants on their own branch, never merged. Left out: `/handoff`, triage and the setup skill.
+
 ## chief-of-staff
 
 The skill copies no file. Its rules are written here, in our words, from the sources below.

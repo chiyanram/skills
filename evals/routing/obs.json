@@ -34,16 +34,16 @@
       "owner": "code"
     },
     {
-      "prompt": "Which lane is this change in and which phases run until merge?",
-      "owner": "crq"
-    },
-    {
       "prompt": "Add a test that checks the warning log line is written",
       "owner": "testing"
     },
     {
       "prompt": "Add a scheduled job that purges old records",
       "owner": "code"
+    },
+    {
+      "prompt": "Fix the flaky Playwright spec that times out on the login page",
+      "owner": "playwright"
     }
   ]
 }

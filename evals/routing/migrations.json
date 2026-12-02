@@ -34,16 +34,16 @@
       "owner": "code"
     },
     {
-      "prompt": "Which lane is a schema change in, and what phases run before merge?",
-      "owner": "crq"
-    },
-    {
       "prompt": "Cache the customer lookups in Redis",
       "owner": "code"
     },
     {
       "prompt": "Log a warning when the column value is missing",
       "owner": "obs"
+    },
+    {
+      "prompt": "Write a Spock spec for the repository's save method",
+      "owner": "testing"
     }
   ]
 }

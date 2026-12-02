@@ -11,13 +11,37 @@
     "Challenge my idea with questions and give your recommended answers"
   ],
   "near_miss": [
-    {"prompt": "Write the spec and acceptance criteria for this plan", "owner": "planning"},
-    {"prompt": "Review this design before any code exists", "owner": "planning"},
-    {"prompt": "Take this ticket to a pull request", "owner": "crq"},
-    {"prompt": "Write a test for the plan service", "owner": "testing"},
-    {"prompt": "Review this Java code for errors", "owner": "code"},
-    {"prompt": "Add tracing spans to this idea's request handler", "owner": "obs"},
-    {"prompt": "Try to break this design before approval", "owner": "planning"},
-    {"prompt": "Write the migration this plan needs", "owner": "migrations"}
+    {
+      "prompt": "Write the spec and acceptance criteria for this plan",
+      "owner": "planning"
+    },
+    {
+      "prompt": "Review this design before any code exists",
+      "owner": "planning"
+    },
+    {
+      "prompt": "Write a test for the plan service",
+      "owner": "testing"
+    },
+    {
+      "prompt": "Review this Java code for errors",
+      "owner": "code"
+    },
+    {
+      "prompt": "Add tracing spans to this idea's request handler",
+      "owner": "obs"
+    },
+    {
+      "prompt": "Try to break this design before approval",
+      "owner": "planning"
+    },
+    {
+      "prompt": "Write the migration this plan needs",
+      "owner": "migrations"
+    },
+    {
+      "prompt": "Write the acceptance criteria for this feature before any code exists",
+      "owner": "planning"
+    }
   ]
 }
