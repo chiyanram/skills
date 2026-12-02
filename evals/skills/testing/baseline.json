@@ -1,4 +1,11 @@
 {
+  "accepted": [
+    {
+      "approved": null,
+      "skill_sha": "5e9e60dbfddc4816",
+      "why": "Wording only: diagnose.md says a crq step ends at a stop instead of naming the removed needs-human stage status (#554). No rule changes."
+    }
+  ],
   "approved": "operator",
   "held_out": "evals/skills/testing/results/2026-11-29T191720-full-held-out.json",
   "recorded": "2026-11-30",

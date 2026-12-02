@@ -30,8 +30,11 @@ grill record.
   ```
 
 - **No re-asking.** Before a round, read every grill record on the ticket, and ask nothing it settled.
-- **Gaps go to the spec.** List each missing term and each decision with no ADR. The spec defines each new noun by
-  `planning`'s acceptance-criteria notes, and records an ADR by its spec-review notes' ADR rule.
+- **Glossary and ADRs as you go.** When a round settles a term, write it in the project glossary then, in the
+  glossary's own shape. When a decision is hard to reverse, surprising without context and the result of a real
+  trade-off, ask the person whether to record it as an ADR, and write it on their yes. When the project keeps no
+  glossary or decision folder, ask once before you create `GLOSSARY.md` or `docs/adr/`. List the rest as gaps for the
+  spec, which defines each new noun by `planning`'s acceptance-criteria notes.
 
 Done when the latest record's Still open list is empty, or each item on it names a decider outside this session, and
 the person has confirmed a shared understanding (`grilling`).

@@ -86,9 +86,10 @@ gate, so it is reviewed here.
 
 ## 5. Reviewable size
 
-- Keep a change within the pull-request size limit (`planning`'s program-design notes), and split a larger one into
-  tickets along its slices, because review usefulness falls as a change grows. Generated files, lock files and a
-  mechanical rename do not count; list them in the PR. Split out a rename or formatter pass mixed with new logic.
+- Keep a pull request to the slices the person picked for it (`planning`'s program-design notes), because review
+  usefulness falls as a change grows. Report a slice the person did not pick for this pull request. Generated files,
+  lock files and a mechanical rename do not count; list them in the PR. Split out a rename or formatter pass mixed
+  with new logic.
 
 ## 6. Health, only with numbers
 
