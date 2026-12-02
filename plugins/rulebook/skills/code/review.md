@@ -8,7 +8,9 @@ Read `docs/agents/domain.md` first, by crq's [worker.md](../crq/worker.md); skip
 enforces. Walk the approved spec and
 design, then the whole diff, with the review list of every notes file in scope, then the project's code rubric when
 `domain.md` names one. Each criterion ends as `met`, `unmet` or `n/a` with its reason. Each finding names the source
-it rests on: a rule here, a decision record, a project standard or a spec line.
+it rests on: a rule here, a decision record, a project standard or a spec line. When the diff touches outside input,
+authentication, secrets or a permission boundary, walk [security.md](security.md) too; which finder walks which
+criterion is in [review-run.md](review-run.md).
 
 ## 1. Matches the approved spec
 
