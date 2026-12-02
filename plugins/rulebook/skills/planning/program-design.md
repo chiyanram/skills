@@ -15,9 +15,11 @@ signatures, or its build slices and their proof, or when the build needs to chan
 - Write new types, interfaces and public signatures in the project's language with no bodies, the caller's usage
   first, because a type left out of the design gets settled ad hoc in code. A changed public signature shows the new
   signature and its caller.
-- Plan the build as slices that each run end-to-end and can be tried (curl, UI, integration test), never one step per
-  layer, because a layer-only step hides a defect until the last layer lands. A wide mechanical refactor that no
-  slice can land green goes expand, migrate in batches, contract.
+- Plan the build as **vertical slices**: each a narrow but complete path through every layer it needs (schema, API,
+  UI, tests), never one step per layer, because a layer-only step hides a defect until the last layer lands. Each
+  slice ends verifiable on its own (curl, UI, integration test) and fits one fresh agent session. Do any prefactoring
+  first, as its own slice. A wide mechanical refactor that no slice can land green goes expand, migrate in batches,
+  contract.
 - Name for every slice the command and test filter that prove it, and the manual step, or "Manual: none" when the
   slice has no surface to try, because a check with no named command does not get run.
 - For a slice that claims a speed, memory or load effect, name the metric, the probe command, the trunk baseline
@@ -27,18 +29,19 @@ signatures, or its build slices and their proof, or when the build needs to chan
 - Write the fan-out under the slices: the slices that must land first, then the slices that can be built at the same
   time because they touch disjoint files, each with its files, and the files two slices share, whose slices go one
   after the other. When one builder is better, say why. Two builders that edit one file overwrite each other.
-- Plan each pull request within 400 changed lines and 15 files, generated files not counted, and make a slice past
-  either limit its own ticket, because one writer and one review handle that size well. Count a moved line twice,
-  its delete and its add, because the reviewer reads both sides.
+- Show the person each slice's estimated changed lines and files, generated files not counted, and a proposed
+  grouping into pull requests: one slice per pull request by default, the slices a revert undoes first, and a step
+  that cannot be undone last, alone. The person picks one pull request or several, because the reviewer's time is
+  theirs to spend. Count a moved line twice, its delete and its add, because the reviewer reads both sides.
 - When slices become tickets, publish each blocker before the tickets it blocks, and give each ticket `Blocked by: #<n>`
   or `Blocked by: none (can start now)`, because a `#<n>` can name only a ticket that exists, and two people who start
   dependent slices at once build on code that is not there. A blocked ticket may start as a PR stacked on its blocker's
   branch (`crq`'s pr-readiness notes, Stacked PRs). A refactor-first ticket blocks the slices it eases. The parent lists
   the tickets in landing order, which can start now and which wait for which, and the files each may touch.
 - Change an internal API by moving every caller and deleting the old one in the same change, with no compatibility shim,
-  when that change fits the pull-request size limit, because a kept old path is a second way to do the task. Past the
-  limit, or when no slice lands green, go expand, migrate in batches, contract (the slices rule), and delete the old
-  path in the contract step.
+  when every caller moves in one slice that lands green, because a kept old path is a second way to do the task. When
+  no slice lands green, go expand, migrate in batches, contract (the slices rule), and delete the old path in the
+  contract step.
 - Do a mechanical edit across many files with a rerunnable script or codemod. Prove it on one unit done by hand
   first, and commit it in the PR, because a reviewer can rerun a script but not a hand edit.
 - Move each test of the old API to assert the same behaviour through the new one. Delete a test that pins only the
@@ -185,7 +188,7 @@ The diff deletes 300 lines and adds 300, so the reviewer reads 600.
 **Good**
 ```text
 Slice 1: move LoanRules (300 lines) into loan/. Size: 600 changed lines (300 deleted, 300 added):
-past 400, so the move is its own ticket and lands first.
+a prefactoring step, so the move is its own slice and lands first.
 ```
 The estimate counts what the reviewer reads.
 
@@ -203,7 +206,8 @@ Each line is a finding, a blocker unless marked (warning).
   refactor.
 - A slice that says only "tests pass", with no command, test filter, or manual step or "Manual: none".
 - A slice with no AC-n, or an AC that no slice names.
-- A plan over 400 lines or 15 files with no slice moved to its own ticket, or a move counted once.
+- A slice with no estimated size, a grouping into pull requests the person did not pick, a step that cannot be
+  undone sharing a pull request with others, or a move counted once.
 - A file path, signature or code block in the spec.
 - Prototype code in the pull request's diff, or a prototype-backed decision with no answer and evidence.
 - A prototype with no question at its top, or its answer not on the ticket.

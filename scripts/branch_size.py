@@ -1,5 +1,5 @@
-"""The size of a branch against the pull-request size limit in planning's program-design notes: added lines and
-changed files, split into code, tests, evals and docs.
+"""The size of a branch, for the person who picks how slices group into pull requests (planning's program-design
+notes): added lines and changed files, split into code, tests, evals and docs.
 
 Usage: python3 scripts/branch_size.py <base> [<head>]
 
@@ -13,8 +13,6 @@ import re
 import subprocess
 import sys
 
-LIMIT_LINES = 400
-LIMIT_FILES = 15
 BUCKETS = ("code", "tests", "evals", "docs")
 OPENING = re.compile(r"<!-- (index|lanes-[\w-]+):")
 HUNK = re.compile(r"^@@ -\d+(?:,(\d+))? \+(\d+)(?:,(\d+))? @@")
@@ -98,8 +96,7 @@ def measure(base: str, head: str) -> dict[str, list[int]]:
 def report(totals: dict[str, list[int]]) -> str:
     rows = [f"{name:<6}{lines:>5} lines {files:>3} files" for name, (lines, files) in totals.items()]
     lines, files = (sum(column) for column in zip(*totals.values()))
-    over = " over the limit" if lines > LIMIT_LINES or files > LIMIT_FILES else ""
-    rows.append(f"{'total':<6}{lines:>5} lines {files:>3} files (limit: {LIMIT_LINES} lines, {LIMIT_FILES} files){over}")
+    rows.append(f"{'total':<6}{lines:>5} lines {files:>3} files")
     return "\n".join(rows)
 
 
