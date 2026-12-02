@@ -72,7 +72,7 @@ Pull requests are squash-merged, so the commit on `main` is the **PR title** and
   it holds what only some runs need. A skill that does two jobs becomes two skills.
 - **Only what the model would get wrong.** A Good / Bad pair only where the model's default is wrong, in a neutral
   domain, never a real project's names.
-- **From our own failures.** A lesson from real use lands as a rule with its reason (`/rulebook:skill-feedback`).
+- **From our own failures.** A lesson from real use lands as a rule with its reason (`/rulebook:retro`).
 - **A check beats prose.** Where a script or lint can check it, ship the script.
 - **Proved no worse.** A skill change ships with eval proof, sized by the skill's tier
   ([Prove a skill change](#prove-a-skill-change)).

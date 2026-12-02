@@ -306,7 +306,7 @@ The skill copies no file. Its rules are written here, from the sources below; so
   delete it". Left out: the campaign ledger, the orphan-export check, capability flags, and source inspection kept
   when it survives a refactor.
 
-## skill-feedback
+## retro
 
 The skill copies no file. Its rules are written here, from the sources below; one sentence keeps reflect's words.
 
@@ -321,9 +321,10 @@ The skill copies no file. Its rules are written here, from the sources below; on
 - Source: mattpocock/skills, `skills/engineering/retro/SKILL.md` (retro)
 - Commit: bbadaa631c37af594e5a05c9cefacd9956136b18
 - Licence: MIT, Copyright (c) 2026 Matt Pocock
-- Changes: no file copied. It takes a "project" owner for a check the project lacks or has unwired, a repo with no
-  guardrail, and a steering line that changes nothing. Left out: retro's seven categories, tool economy and
-  information access.
+- Changes: no file copied. It takes retro's areas (navigation, automated checks, standards, steering files, tool
+  economy, information access), a "project" owner for a check the project lacks or has unwired, a steering line that
+  changes nothing, and findings shown in order of severity, filed only when the person asks. Left out: the
+  implementation-versus-review note and the file guide.
 
 ## agent
 

@@ -62,7 +62,7 @@ release, run `claude plugin marketplace update chiyanram`, then `claude plugin u
 | [playwright](plugins/rulebook/skills/playwright/SKILL.md) | write, run or fix a Playwright end-to-end or smoke spec |
 | [code](plugins/rulebook/skills/code/SKILL.md) | write or review production code |
 | [agent](plugins/rulebook/skills/agent/SKILL.md) | write or review code that calls a model or runs an agent |
-| [skill-feedback](plugins/rulebook/skills/skill-feedback/SKILL.md) | turn a session's skill failures into issues |
+| [retro](plugins/rulebook/skills/retro/SKILL.md) | a scrubbed report of what each skill did, why it stopped, and the findings worth fixing |
 | [migrations](plugins/rulebook/skills/migrations/SKILL.md) | write or review a database migration |
 | [obs](plugins/rulebook/skills/obs/SKILL.md) | write or review a log call, a metric or a trace |
 | [planning](plugins/rulebook/skills/planning/SKILL.md) | write or review a spec, a design or a diagram |
