@@ -35,9 +35,13 @@ project as it is and asks for a missing fact once.
 - Search tickets and PRs: gh search issues "<words>" --repo <owner>/<repo>; gh search prs "<words>" --repo <owner>/<repo>
 - Create a ticket: gh issue create --title "..." --body "..."
 - Link a PR to a ticket: "Closes #<n>" in the PR body
+- Reply to a review thread: gh api repos/<owner>/<repo>/pulls/<n>/comments/<id>/replies -f body=<file contents>
+- Resolve a review thread: gh api graphql, the resolveReviewThread mutation
 - Priority labels: none (or: p1, p2, p3, highest first)
 - Map labels: map, decision
 ```
+
+On another forge, write the same lines with its own CLI, such as `glab` on GitLab.
 
 `docs/agents/checks.md`:
 

@@ -13,6 +13,8 @@ Read this before a stage calls `gh` on a GitHub repo. Each line is a mistake tha
   add `-X GET` to read.
 - Add `--paginate` to every list endpoint (comments, files, reviews).
 - Send a body that holds backticks with `--body-file`, never inline.
+- Reply in a review thread with `gh api repos/<owner>/<repo>/pulls/<n>/comments/<id>/replies -f body=<file contents>`,
+  and resolve it with the `resolveReviewThread` mutation through `gh api graphql`.
 - Outside the repo's folder, pass `-R <owner>/<repo>` to `gh pr` and `gh issue`, and set `GH_REPO=<owner>/<repo>` for
   `gh api`, which has no `-R`; `gh` has no `-C`.
 - Read branch protection from two places: `gh api 'repos/{owner}/{repo}/rules/branches/<branch>'` for rulesets,

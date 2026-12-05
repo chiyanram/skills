@@ -9,7 +9,7 @@ When you reach for a word under "avoid", use the term instead. A check fails a c
 |---|---|---|---|
 | **ticket tracker** | where tickets live, named in `docs/agents/issue-tracker.md` | issue tracker, project board | — |
 | **ticket** | one tracked piece of work | issue (for a ticket), story | story, stories |
-| **PR** | a pull request | MR, merge request | MR, merge request |
+| **PR** | the change a person reviews and merges: a pull request on GitHub, a merge request on GitLab; in what you write to the project, use the project's own word | MR, merge request | MR, merge request |
 | **lane** | which playbook a change gets, by its kind: feature, bug, tests only, docs only, or config or command | size, type, category | — |
 | **one-way-door flag** | the mark on any lane for a change to stored data, a schema, a public contract or a deploy; it adds the yes per irreversible step and the readiness items | one-way-door lane | — |
 | **playbook** | one short path crq picks for a ticket by its lane, with its own steps and stops: feature, bug-fix, small, proposal, prototype, map, pr-ready | pipeline, flow, route | — |
