@@ -44,7 +44,7 @@ A **stack** is a chain of PRs, each based on the branch of the one below it, the
 - Land only the unbroken run of `PASS` from the bottom: walk up from the lowest unmerged PR and stop at the first one
   without `PASS`. A `PASS` above it waits, because it cannot land without the code below it.
 - List the landing order and name the next PR to merge, with its verdict and why it is next; the person merges it,
-  as `code`'s review-run notes keep every merge theirs. Read it back after each merge: a PR whose base is still its
+  as `code-review`'s run notes keep every merge theirs. Read it back after each merge: a PR whose base is still its
   parent's branch merged into that branch, not trunk.
 - Arm auto-merge only on the person's yes, and only on a PR whose verdict covers its current head, because it lands
   whatever head is ready.

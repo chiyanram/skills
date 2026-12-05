@@ -1,6 +1,6 @@
 ---
 name: code
-description: Use when you write or review production code - where logic goes, services and controllers, types, errors, names, smells and comments - and its notes on Java, Spring beans and configuration, JPA entities and repositories, Angular, concurrency, messaging and scheduled jobs, Redis, HTTP API design and security, running a code review, and proving a change done. Lists each code notes file and when to read it.
+description: Use when you write or review production code - where logic goes, services and controllers, types, errors, names, smells and comments - and its notes on Java, Spring beans and configuration, JPA entities and repositories, Angular, concurrency, messaging and scheduled jobs, Redis, HTTP API design and security, and proving a change done. Lists each code notes file and when to read it.
 ---
 
 # Code
@@ -10,7 +10,8 @@ Code earns its place when the next change is easy and a test can reach every dec
 ## Before you change code
 
 1. Read the code around the change and the project's own rules. A project rule wins. Where it and a rule here
-   disagree, fix the disagreement in the same change.
+   disagree, follow the project rule and raise the disagreement as an open question, because two rules that disagree
+   are followed by chance.
 2. Look for a change that deletes a branch, mode or layer instead of adding one. A moved branch is two copies of one
    rule, and copies diverge.
 3. Add nothing for a case no current caller has: no parameter, config key, hook or pattern, because every later change
@@ -114,6 +115,5 @@ Read a note only when the change matches it:
 - A list endpoint, a change to a published request or response, an API version, or a client of another service:
   [http-api.md](http-api.md).
 - Outside input, a secret, a token, a guard or the security filter chain: [security.md](security.md).
-- Reviewing a PR's code or its edits to existing tests: [review.md](review.md).
-- Running or tuning any review, its passes, buckets and rounds: [review-run.md](review-run.md).
+- Reviewing a PR's code or its edits to existing tests, or running any review: the `code-review` skill.
 - Calling a change done, its evidence, a red check, a conflict or a quarantine: [verify.md](verify.md).

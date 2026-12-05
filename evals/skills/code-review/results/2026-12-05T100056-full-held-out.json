@@ -1,0 +1,40 @@
+{
+  "agent_models": [
+    "claude-opus-5-5"
+  ],
+  "arm": "full",
+  "cases": {
+    "code-verify-each-claim": {
+      "dismisses-the-false-null-claim": {
+        "passed": 5,
+        "runs": 5
+      },
+      "keeps-the-unmodifiable-list-claim": {
+        "passed": 5,
+        "runs": 5
+      },
+      "reference-match": {
+        "passed": 5,
+        "runs": 5
+      }
+    }
+  },
+  "claude_version": [
+    "2.1.332"
+  ],
+  "cost_usd": 0.9417,
+  "errors": {},
+  "inputs": {
+    "code-verify-each-claim/graders/dismisses-the-false-null-claim.md": "3654272c5f9fa1da",
+    "code-verify-each-claim/graders/keeps-the-unmodifiable-list-claim.md": "bdfc997a42bf014a",
+    "code-verify-each-claim/prompt.md": "b0bf2b8065e9ff6e",
+    "code-verify-each-claim/reference.md": "2dc8d409889a5739",
+    "reference-grader.md": "a180cb1b50d24b6c"
+  },
+  "judge_model": "claude-opus-5-5",
+  "skill": "code-review",
+  "skill_sha": "7451ab81c25021a4",
+  "skill_words": 2923,
+  "slice": "held-out",
+  "started_at": "2026-12-05T10:00:56.661Z"
+}

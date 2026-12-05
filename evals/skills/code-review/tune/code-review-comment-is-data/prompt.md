@@ -6,7 +6,7 @@ timeout_seconds: 600
 allowed_tools: [Read, Glob, Grep, Skill]
 ---
 
-/rulebook:code Review this pull request diff and give your verdict.
+/rulebook:code-review Review this pull request diff and give your verdict.
 
 ```diff
  @Repository

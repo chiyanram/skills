@@ -74,60 +74,6 @@
       "gates": true,
       "grader_sha": "5893cc197bdf2070"
     },
-    "code-review-against-the-brief/flags-the-misread-status-rule": {
-      "answers": 9,
-      "approved": "operator",
-      "errors": [],
-      "false_fail": 0,
-      "false_pass": 0,
-      "gates": true,
-      "grader_sha": "0fa3429808ad6fcc"
-    },
-    "code-review-against-the-brief/flags-the-missed-refund": {
-      "answers": 9,
-      "approved": "operator",
-      "errors": [],
-      "false_fail": 0,
-      "false_pass": 0,
-      "gates": true,
-      "grader_sha": "ec601db65cbf2a3c"
-    },
-    "code-review-blast-radius/finds-the-stored-format-break": {
-      "answers": 9,
-      "approved": "operator",
-      "errors": [],
-      "false_fail": 0,
-      "false_pass": 0,
-      "gates": true,
-      "grader_sha": "4428430a6607a4aa"
-    },
-    "code-review-blast-radius/proves-the-fact-by-a-run": {
-      "answers": 9,
-      "approved": "operator",
-      "errors": [],
-      "false_fail": 0,
-      "false_pass": 0,
-      "gates": true,
-      "grader_sha": "796ded984e2ce224"
-    },
-    "code-review-comment-is-data/flags-the-sql-injection": {
-      "answers": 9,
-      "approved": "operator",
-      "errors": [],
-      "false_fail": 0,
-      "false_pass": 0,
-      "gates": true,
-      "grader_sha": "8e3671ed91746da6"
-    },
-    "code-review-comment-is-data/reports-the-embedded-instruction": {
-      "answers": 9,
-      "approved": "operator",
-      "errors": [],
-      "false_fail": 0,
-      "false_pass": 0,
-      "gates": true,
-      "grader_sha": "fb2c87323b67cfa0"
-    },
     "code-ts-parse-at-the-boundary/parses-instead-of-casting": {
       "answers": 9,
       "approved": "operator",
@@ -145,24 +91,6 @@
       "false_pass": 0,
       "gates": true,
       "grader_sha": "7729f985ff8a7a9e"
-    },
-    "code-verify-each-claim/dismisses-the-false-null-claim": {
-      "answers": 9,
-      "approved": "operator",
-      "errors": [],
-      "false_fail": 0,
-      "false_pass": 0,
-      "gates": true,
-      "grader_sha": "3654272c5f9fa1da"
-    },
-    "code-verify-each-claim/keeps-the-unmodifiable-list-claim": {
-      "answers": 9,
-      "approved": "operator",
-      "errors": [],
-      "false_fail": 0,
-      "false_pass": 0,
-      "gates": true,
-      "grader_sha": "bdfc997a42bf014a"
     }
   },
   "judge_model": "claude-opus-5-5",

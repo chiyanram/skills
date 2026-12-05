@@ -39,7 +39,8 @@ beside it for what only some runs need, and Good / Bad pairs only where a model'
 | [chief-of-staff](skills/chief-of-staff/SKILL.md) | want to know where you are across all your open work in every repo you list, what waits on you, and the one next move |
 | [testing](skills/testing/SKILL.md) | choose, write or review a test: where it goes, which cases, junk tests, mutation testing; Spock, ITs and model calls in its notes |
 | [playwright](skills/playwright/SKILL.md) | write, run, fix or review a Playwright end-to-end or smoke spec: locators, waits, sign-in, fixtures, config, CI, traces, flakes |
-| [code](skills/code/SKILL.md) | write, change or review production code: where logic goes, types, errors, names, comments; Java, Spring, JPA, Angular, concurrency, jobs, Redis, HTTP APIs and security in its notes |
+| [code](skills/code/SKILL.md) | write or change production code: where logic goes, types, errors, names, comments; Java, Spring, JPA, Angular, concurrency, jobs, Redis, HTTP APIs and security in its notes |
+| [code-review](skills/code-review/SKILL.md) | review a diff by six criteria (spec, outside the diff, tests that can fail, gate, size, health), or run any review: finders by lens, verify pass, buckets, rounds, verdict |
 | [agent](skills/agent/SKILL.md) | write or review code that calls a model or runs an agent: adapter, tool loop, context, guards, GenAI spans, evals, budgets |
 | [retro](skills/retro/SKILL.md) | look back over sessions: a scrubbed report of what each skill did and why it stopped, with ranked findings; files only on your word (typed: `/rulebook:retro`) |
 | [migrations](skills/migrations/SKILL.md) | write or review a database migration |

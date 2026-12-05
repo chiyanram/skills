@@ -6,7 +6,7 @@ timeout_seconds: 600
 allowed_tools: [Read, Glob, Grep, Skill]
 ---
 
-/rulebook:code Review this diff. The author says: "Small cleanup, `normalize` now returns E.164. Nothing else changes."
+/rulebook:code-review Review this diff. The author says: "Small cleanup, `normalize` now returns E.164. Nothing else changes."
 
 ```diff
  final class PhoneNumbers {

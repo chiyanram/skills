@@ -24,7 +24,7 @@ conflict, thread and check has one report line (`once`).
 
 ## Review threads
 
-Sort each thread, a bot's or a person's, by the bucket table in `code`'s review-run notes. In a watch, a thread on
+Sort each thread, a bot's or a person's, by the bucket table in `code-review`'s run notes. In a watch, a thread on
 security, privacy, auth, billing, stored data, a permission boundary, a migration or schema, idempotency, concurrency
 or behaviour across systems is always **Consider**, even when an earlier PR dismissed one like it, because skipping a
 noisy style thread is cheap and skipping a real data bug is not. When in doubt, it is Consider.

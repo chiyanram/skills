@@ -1,0 +1,49 @@
+{
+  "skill": "code-review",
+  "should": [
+    "Review this pull request against its ticket before I merge it",
+    "Do a code review of this branch: does it build what the spec asked?",
+    "Check whether this change breaks callers outside the diff",
+    "Check whether the tests in this pull request would fail if the change were reverted",
+    "An automated reviewer left three findings on my PR; which ones hold?",
+    "Run the review with a spec finder and a standards finder, then verify",
+    "Sort these review threads into act on, consider and dismissed",
+    "Is this pull request too big to review? Check its size",
+    "Give me the review verdict for this PR head",
+    "Code review this pull request: did it remove a guard outside the change?"
+  ],
+  "near_miss": [
+    {
+      "prompt": "Review the log calls in this diff",
+      "owner": "obs"
+    },
+    {
+      "prompt": "Review this Spring bean configuration before I merge it",
+      "owner": "code"
+    },
+    {
+      "prompt": "Review this Spock spec for junk tests",
+      "owner": "testing"
+    },
+    {
+      "prompt": "Review this migration that drops a column",
+      "owner": "migrations"
+    },
+    {
+      "prompt": "Review the spec and its acceptance criteria before any code",
+      "owner": "planning"
+    },
+    {
+      "prompt": "Review the README and the PR body wording",
+      "owner": "writing"
+    },
+    {
+      "prompt": "Write a unit test that fails for this bug",
+      "owner": "testing"
+    },
+    {
+      "prompt": "Review this endpoint's Spring Security config",
+      "owner": "code"
+    }
+  ]
+}

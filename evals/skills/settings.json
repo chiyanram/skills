@@ -17,7 +17,8 @@
   "skills": {
     "deslop": "NORMAL",
     "testing": "CORE",
-    "code": "CORE"
+    "code": "CORE",
+    "code-review": "CORE"
   },
   "planted": {
     "answers_per_grader": 9,
