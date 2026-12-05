@@ -24,6 +24,12 @@ class CheckGenericTest(unittest.TestCase):
         self.assertEqual(result.returncode, 1)
         self.assertIn("notes.md:2: names \"coordinator\"", result.stdout)
 
+    def test_fails_an_engine_named_with_a_space(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            result = run_check("generic", self.repo(tmp, "In a run the agent factory started, post it.\n"))
+        self.assertEqual(result.returncode, 1)
+        self.assertIn("notes.md:1: names \"agent factory\"", result.stdout)
+
 
 if __name__ == "__main__":
     unittest.main()

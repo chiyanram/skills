@@ -1,14 +1,14 @@
 """A rulebook skill runs for whoever installs it, a person or any agent, so it names no engine or engine role.
 
 Fails when a rulebook `SKILL.md`, or a notes file beside it, names an engine, an engine's role or its role cards:
-`coordinator`, `onboarder`, `agent-factory`, `role card`, `the engine` or `an engine`.
+`coordinator`, `onboarder`, `agent-factory` or `agent factory`, `role card`, `the engine` or `an engine`.
 """
 import re
 import sys
 from pathlib import Path
 
 SKILLS = Path("plugins/rulebook/skills")
-DENIED = re.compile(r"\b(coordinator|onboarder|agent-factory|role cards?|the engine|an engine)\b", re.I)
+DENIED = re.compile(r"\b(coordinator|onboarder|agent[- ]factory|role cards?|the engine|an engine)\b", re.I)
 
 
 def problems(root: Path) -> list[str]:

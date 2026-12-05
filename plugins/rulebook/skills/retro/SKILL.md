@@ -51,12 +51,13 @@ sessions ──▶ skill timeline ──▶ findings ──▶ prove each ──
    names, people, hosts and data, and leave out secrets, because the report may be pasted where the session's owner
    does not control who reads it. Say at the top that the agent scrubbed it, which is not a clearance.
 8. **Write the report** in the shape below: a short version in the chat, and the whole report in one file outside
-   the project, at the path the person names, else `$TMPDIR/retro-<topic>.md`. In a run the agent factory started,
-   post it on the run's PR or ticket instead. Done when both exist.
+   the project, at the path the person names, else `$TMPDIR/retro-<topic>.md`. In a run with no person at the
+   keyboard, post it on the run's PR or ticket instead. Done when both exist.
 9. **File only on the person's word.** When they say "file 2" (or several numbers), search for a twin first:
-   `gh issue list -R chiyanram/skills --state open --search "<skill or file> <two key words>"`. A match becomes a
-   comment on it. File a skill or tooling finding with `gh issue create -R chiyanram/skills --label needs-triage`, in
-   the issue shape below, and a project finding with the project's own tracker. Show each draft before you file it.
+   `gh issue list -R <skills repo> --state open --search "<skill or file> <two key words>"`, where `<skills repo>`
+   is the `repository` in the plugin's `plugin.json`. A match becomes a comment on it. File a skill or tooling
+   finding with `gh issue create -R <skills repo> --label needs-triage`, in the issue shape below, and a project
+   finding with the project's own tracker. Show each draft before you file it.
 
 ## Report shape
 
