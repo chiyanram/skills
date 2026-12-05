@@ -14,7 +14,8 @@ reads files, not this chat.
 
 Keep a ticket's files in one folder, `<specs folder>/<ticket>/`, numbered by phase: `01-questions.md`,
 `02-research.md`, `03-spec.md`, `04-design.md`. When two of them disagree, the higher number wins; on how the code
-works today, the code wins.
+works today, the code wins. The folder also holds each agent's report, `<role>-<round>.md` by crq's
+[worker.md](worker.md), such as `review-standards-2.md`.
 
 ## Input from another flow
 
