@@ -2,6 +2,8 @@
 
 - root AGENTS.md under 200 lines
 - each root-to-leaf AGENTS.md chain within Codex's 32 KiB
+- each skill notes file (a .md beside a SKILL.md) within 12 KiB, because a notes file loads whole when its pointer
+  fires, and a large one costs every task that touches its topic; split it by topic instead
 """
 import sys
 from pathlib import Path
@@ -10,6 +12,7 @@ from repo_files import files
 
 ROOT_AGENTS_MAX_LINES = 199
 CHAIN_MAX_BYTES = 32 * 1024
+NOTES_MAX_BYTES = 12 * 1024
 
 
 def root_agents(root: Path) -> list[str]:
@@ -28,8 +31,15 @@ def chains(root: Path) -> list[str]:
     return found
 
 
+def notes(root: Path) -> list[str]:
+    return [f"{path}: {path.stat().st_size} bytes, over {NOTES_MAX_BYTES}; split it by topic"
+            for skill in sorted(root.glob("plugins/*/skills/*/SKILL.md"))
+            for path in sorted(skill.parent.glob("*.md"))
+            if path.name != "SKILL.md" and path.stat().st_size > NOTES_MAX_BYTES]
+
+
 def problems(root: Path) -> list[str]:
-    return root_agents(root) + chains(root)
+    return root_agents(root) + chains(root) + notes(root)
 
 
 if __name__ == "__main__":

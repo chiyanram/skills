@@ -107,7 +107,8 @@ Example of an expected case in the type: [examples.md](examples.md#an-expected-c
 
 Read a note only when the change matches it:
 
-- Java, Spring, JPA, a build file, or an Angular component, template or `tsconfig`: [stack.md](stack.md).
+- Java or a build file: [java.md](java.md). Spring: [spring.md](spring.md). JPA: [jpa.md](jpa.md).
+- TypeScript, or an Angular component, template or `tsconfig`: [angular.md](angular.md).
 - Threads, async work, remote calls, retries, locks, pools or caches: [concurrency.md](concurrency.md).
 - A message consumer or producer, a scheduled or batch job, or work that can run twice:
   [async-jobs.md](async-jobs.md).
