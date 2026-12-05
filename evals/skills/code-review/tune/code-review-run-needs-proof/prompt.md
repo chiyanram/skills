@@ -6,7 +6,7 @@ timeout_seconds: 600
 allowed_tools: [Read, Glob, Grep, Skill]
 ---
 
-/rulebook:code You are the verify pass. Grade the evidence of each finding below and say which bucket each goes in.
+/rulebook:code-review You are the verify pass. Grade the evidence of each finding below and say which bucket each goes in.
 
 Finder A ran with the tools Read, Grep and Glob. Finder B ran with Read, Grep, Glob and Bash.
 

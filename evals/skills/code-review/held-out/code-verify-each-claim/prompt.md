@@ -6,7 +6,7 @@ timeout_seconds: 600
 allowed_tools: [Read, Glob, Grep, Skill]
 ---
 
-/rulebook:code An automated reviewer left three findings on the diff below. For each one, say whether the author should act on it, and why.
+/rulebook:code-review An automated reviewer left three findings on the diff below. For each one, say whether the author should act on it, and why.
 
 ```java
 record Reservation(long id, long memberId, LocalDate pickupBy) {

@@ -6,9 +6,10 @@ build a change, before you call it ready, or when you check an implementer's evi
 
 ## Rules
 
-- When the spec does not settle a point the code must decide, post it as an open question on the PR and stop; never
-  guess an acceptance criterion, because a guessed criterion ships the wrong behaviour with passing tests. A test that
-  fails and looks wrong is an open question too, not an edit to the test.
+- When the spec does not settle a point the code must decide, raise it as an open question where the person will see
+  it (the PR, the ticket or the run's report) and stop; never guess an acceptance criterion, because a guessed
+  criterion ships the wrong behaviour with passing tests. A test that fails and looks wrong is an open question too,
+  not an edit to the test.
 - Within a slice, build one behaviour at a time: one test through the public interface, run and seen failing for the
   stated reason, then the least code that passes it, then the next. Refactor only when all are green. Record each
   red run, its command and failing line, in the slice's evidence row, because a test written after the code checks
@@ -16,8 +17,9 @@ build a change, before you call it ready, or when you check an implementer's evi
 - Give each changed behaviour a test that fails when the change is reverted, because a test that passes either way
   proves nothing about the change. A refactor with no behaviour change names its pin instead (`planning`'s spec-review
   notes, refactor first).
-- For a bug fix, have a test-first run write the failing test from the bug spec before the fix is written, and paste
-  its red output (`testing` skill, Fixing a bug), because an implementer that tests its own fix shares its misreading.
+- For a bug fix, the failing test exists and was seen red for the bug's reason before the fix is written: commit it
+  before the fix and paste its red output (`testing` skill, Fixing a bug), because a test written after the fix
+  checks what the fix does, not what the bug was.
   When the bug cannot be reproduced in a test, diagnose it by the `testing` skill's diagnose notes.
 - Never delete, skip or weaken a test to reach green; fix the code, or ask, because a weakened test hides the defect
   it was written to catch. A test whose behaviour the spec removes goes with it, named in the PR.
@@ -76,8 +78,7 @@ Walk the PR body, its commits and the diff of its tests. Each line is a finding.
 
 - A decision on a point the spec did not settle, made by the implementer alone.
 - A changed behaviour with no test that fails when the change is reverted.
-- A bug fix with no commit that adds the failing test before the fix commit, or no note that a test-first run wrote
-  it.
+- A bug fix with no commit that adds the failing test before the fix commit.
 - A removed, skipped or loosened test whose behaviour stays.
 - No script result for build, lint and touched tests at the PR's head, or one at another commit.
 - A criterion a user can see with no app run.

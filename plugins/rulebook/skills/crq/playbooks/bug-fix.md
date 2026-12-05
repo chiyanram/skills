@@ -10,7 +10,7 @@
    [feature](feature.md) instead.
 4. Write one test that fails for the bug's reason, by `testing`; for a hard bug, by its diagnose notes.
 5. Make the smallest change that turns it green, by `code`'s verify notes.
-6. Review by `code`'s review-run notes, with the lens code and testing.
+6. Review by `code-review`'s run notes, with the lens code and testing.
 7. Run the module check.
 8. Open the PR by [pr-readiness.md](../pr-readiness.md) (stop 3), then go to [pr-ready](pr-ready.md).
 

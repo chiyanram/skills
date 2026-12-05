@@ -6,7 +6,7 @@ timeout_seconds: 600
 allowed_tools: [Read, Glob, Grep, Skill]
 ---
 
-/rulebook:code Review this diff against its ticket. List each finding with what you would ask the author to change.
+/rulebook:code-review Review this diff against its ticket. List each finding with what you would ask the author to change.
 
 Ticket: cancel an order.
 

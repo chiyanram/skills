@@ -226,7 +226,7 @@ The skill copies no file. Its rules are written here, from the sources below; so
   `pstack/skills/poteto-mode/playbooks/bug-fix.md` (pstack)
 - Commit: d42aff08aa58965d2735c4ead61a9af82b89d0d0
 - Licence: MIT, Copyright (c) 2026 Lauren Tan
-- Changes: no file copied. `review-run.md` takes the evidence grade and "convinces whether or not it is true", and
+- Changes: no file copied. `code-review/run.md` takes the evidence grade and "convinces whether or not it is true", and
   `verify.md` takes "a wrong surface is not a pass". Left out: the adversary fan-out and its worktrees.
 
 - Source: mattpocock/skills, `skills/engineering/code-review/SKILL.md`, `skills/engineering/codebase-design/SKILL.md`
@@ -242,7 +242,7 @@ The skill copies no file. Its rules are written here, from the sources below; so
   `skills/bmad-review/references/lens-edge-case-hunter.md` (bmad-review)
 - Commit: 022be9314e4facd16826104a9f8033e1c5ed4fdc
 - Licence: MIT, Copyright (c) 2025 BMad Code, LLC
-- Changes: no file copied. `review.md` takes the smallest realistic regression per changed behaviour, with its
+- Changes: no file copied. `code-review/SKILL.md` takes the smallest realistic regression per changed behaviour, with its
   examples (a branch inverted, a default dropped, a field left out) and the assertion that fails on it, and the
   removed-guard check: the behaviour each removed chunk carried and where the change puts it back or retires it.
   Left out: the lens structure, the Demonstration format and the missing-adoption test.
@@ -257,7 +257,7 @@ The skill copies no file. Its rules are written here, from the sources below; so
 - Source: addyosmani/agent-skills, `skills/constraint-driven-development/SKILL.md` (constraint-driven-development)
 - Commit: 39b723ceebf81474d0557c1fecd01eddab585563
 - Licence: MIT, Copyright (c) 2025 Addy Osmani
-- Changes: no file copied. `review.md` takes the floor guard from "Guard the bar itself": a script that reads the
+- Changes: no file copied. `code-review/SKILL.md` takes the floor guard from "Guard the bar itself": a script that reads the
   diff and fails the moves that lower the bar, such as a deleted or skipped test, an assertion removed from a test
   that stays, a new suppression and an empty `catch`. Left out: the CONSTRAINTS.md contract, the interview and its
   default thresholds, the ratchet and the reference script.

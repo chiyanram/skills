@@ -1,7 +1,7 @@
 # Running a review
 
 **Fresh finders by lens, in parallel; one fresh verify pass; then the human.** This is how any review runs, of a
-design or of code, whoever starts it. What a code review checks is in [review.md](review.md); what a spec review checks
+design or of code, whoever starts it. What a code review checks is in [SKILL.md](SKILL.md); what a spec review checks
 is in the `planning` skill's spec-review notes.
 
 - Run every review, of a design or of code, as a **find pass**, then a fresh **verify pass** that re-opens each
@@ -9,8 +9,8 @@ is in the `planning` skill's spec-review notes.
   docs-only change needs only the find pass.
 - Split a code review's find pass into fresh finders, one per **lens**, all started in one turn: a **spec finder**
   for criterion 1 (the change against the approved spec), a **standards finder** for criteria 2 to 6 and the notes in
-  scope, and a **security finder** for `security.md` when the diff touches outside input, authentication, secrets or a
-  permission boundary. Give each finder only its own lens, because a finder that also walks the rules gives the spec
+  scope, and a **security finder** for `code`'s `security.md` when the diff touches outside input, authentication,
+  secrets or a permission boundary. Give each finder only its own lens, because a finder that also walks the rules gives the spec
   less attention, and one finder cannot cover a large diff. Merge their findings, then run one verify pass over all
   of them. A docs-only or one-file change may use one finder for every lens.
 - Give the finder the approved spec and design, the full code at the head and the notes in scope. Keep out the

@@ -1,0 +1,11 @@
+{
+  "approved": "operator",
+  "held_out": "evals/skills/code-review/results/2026-12-05T100056-full-held-out.json",
+  "recorded": "2026-12-05",
+  "skill": "code-review",
+  "skill_sha": "7451ab81c25021a4",
+  "tune": [
+    "evals/skills/code-review/results/2026-12-05T093148-full-tune.json",
+    "evals/skills/code-review/results/2026-12-05T094629-full-tune.json"
+  ]
+}

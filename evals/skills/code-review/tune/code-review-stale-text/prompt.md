@@ -6,7 +6,7 @@ timeout_seconds: 600
 allowed_tools: [Read, Glob, Grep, Skill]
 ---
 
-/rulebook:code Review this diff. The author says: "Raise the reminder timeout; the mail gateway is slow at peak."
+/rulebook:code-review Review this diff. The author says: "Raise the reminder timeout; the mail gateway is slow at peak."
 
 ```diff
  final class ReminderClient {

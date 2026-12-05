@@ -1,16 +1,21 @@
-# Review
+---
+name: code-review
+description: Use when you run a code review of a pull request or branch - against its approved spec and ticket, what it breaks outside the change, whether its tests can fail, the gate, its size and health - or any review run - finders by lens, verify pass, review threads and their buckets, rounds and verdict. Holds the six criteria.
+---
+
+# Code review
 
 **You own what this change breaks. The approved spec and design are the bar.** A code review grades the change
 against six **criteria** and reports each finding at its `file:line`. The passes, buckets and rounds a review runs
-in are in [review-run.md](review-run.md).
+in are in [run.md](run.md).
 
 Read `docs/agents/domain.md` first, by crq's [worker.md](../crq/worker.md); skip what the project's tooling already
 enforces. Walk the approved spec and
 design, then the whole diff, with the review list of every notes file in scope, then the project's code rubric when
 `domain.md` names one. Each criterion ends as `met`, `unmet` or `n/a` with its reason. Each finding names the source
 it rests on: a rule here, a decision record, a project standard or a spec line. When the diff touches outside input,
-authentication, secrets or a permission boundary, walk [security.md](security.md) too; which finder walks which
-criterion is in [review-run.md](review-run.md).
+authentication, secrets or a permission boundary, walk `code`'s [security.md](../code/security.md) too; which finder
+walks which criterion is in [run.md](run.md).
 
 ## 1. Matches the approved spec
 
@@ -25,7 +30,8 @@ Done when every acceptance criterion is marked met, missing or misread.
 - For each changed behaviour that code outside the diff relies on (shared code, a public contract, configuration, a
   minor or major dependency bump), name each **consumer** at its own `file:line`, never as a group such as "callers of
   X", and prove the one fact the change's safety rests on with a script or test that runs the real code, because
-  breakage outside the diff never shows in it. A private method whose callers are all in the change has no outside
+  breakage outside the diff never shows in it. When you cannot run code, mark the fact unproved and give the command
+  that would prove it. A private method whose callers are all in the change has no outside
   consumer.
 - For each **removed guard**, a check, default, error path or call the change removes or replaces, name the behaviour it
   carried and where the change puts it back or why it is retired, because a removed guard leaves no line to review. A
@@ -76,9 +82,9 @@ and its result is in the PR, leave these to it; when none ran, report them by th
 
 | the diff | rule, when no floor guard ran |
 |---|---|
-| deletes a test or a test file, adds a skip marker, removes an assertion from a test that stays | never weaken a test to reach green ([verify.md](verify.md)) |
-| a person's quarantine entry | quarantine one test ([verify.md](verify.md)) |
-| adds a suppression with no reason, or an empty `catch` | a lowered threshold above; the Comments and Errors rules in `SKILL.md` |
+| deletes a test or a test file, adds a skip marker, removes an assertion from a test that stays | never weaken a test to reach green (`code`'s [verify.md](../code/verify.md)) |
+| a person's quarantine entry | quarantine one test (`code`'s [verify.md](../code/verify.md)) |
+| adds a suppression with no reason, or an empty `catch` | a lowered threshold above; the Comments and Errors rules in `code`'s `SKILL.md` |
 | edits a build file, a file the verify command runs, or test config | send it to the human, above |
 
 Leave to the gate a failure it already reports, such as a red test or a lint error. A regenerated snapshot passes the
@@ -98,89 +104,7 @@ gate, so it is reviewed here.
   measure is opinion. With no numbers, report none. A PR that names a refactor ticket for it still gets the finding,
   with the ticket linked.
 
-## Good / Bad
-
-### Compare the diff with what was approved
-
-**Bad**
-```text
-Review: tests pass, code is clean. No findings.
-```
-The spec says a reserved loan cannot be renewed. The diff has no reservation check and adds a renewal limit nobody
-asked for.
-
-**Good**
-```text
-Act on · LoanService.java:44 — missing: "a reserved loan cannot be renewed"
-Act on · LoanService.java:51 — extra: a limit of 3 renewals is not in the spec
-```
-Each finding names the criterion or the extra behaviour, and its line.
-
-### Name the consumers outside the diff and prove the fact
-
-**Bad**
-```text
-Review: dueDate() now returns UTC. Callers of dueDate() should be fine. No findings.
-```
-"Callers of dueDate()" names no one, and "should be fine" proves nothing. The reminder job still compares the date
-with local midnight.
-
-**Good**
-```text
-consumers of LoanService.dueDate(), now UTC:
-- ReminderJob.java:30 compares it with LocalDate.now(): a day off in zones ahead of UTC
-- LoanExport.java:12 formats it as ISO-8601 with its zone: safe
-proved: DueDateZoneTest runs the real ReminderJob in UTC+2; it fails
-Act on · ReminderJob.java:30 — convert to the library's zone before comparing
-```
-Each consumer is named at its line, and the claim the change rests on is run, not argued.
-
-### Post only what the change introduced and the author would fix
-
-**Bad**
-```text
-- Consider renaming `svc` to something clearer. (LoanService.java:12)
-- The fine calculation has no upper bound. (FineCalculator.java:30, not in this diff)
-- This might be slow for large libraries.
-```
-A style wish, a problem the change did not touch, and a guess with no evidence. The one real problem gets lost.
-
-**Good**
-```text
-Act on · LoanService.java:44
-renew() extends a loan that has an open reservation; the approved spec
-says "a reserved loan cannot be renewed". Add the reservation check.
-Coverage: 12 of 14 checks applied, 2 not applicable.
-```
-One finding, introduced by the change, shown at its line, with the fix.
-
-### A widened matcher needs the value to be outside the promise
-
-**Bad**
-```diff
- @Test
- void shouldTellTheBorrowerWhenALoanIsOverdue() {
-     reminders.run(today);
-
--    verify(notifier).send(eq("Loan 7 is overdue"));
-+    verify(notifier).send(any());
- }
-```
-The message changed, so the matcher was widened. A message about loan 8, or an empty one, now passes. The criterion
-promises the loan number in the message.
-
-**Good**
-```diff
- @Test
- void shouldTellTheBorrowerWhenALoanIsOverdue() {
-     reminders.run(today);
-
--    verify(notifier).send(eq("Loan 7 is overdue"));
-+    verify(notifier).send(eq("Loan 7 is overdue since 2 May"));
- }
-```
-The spec's new criterion names the message, so the exact new value replaces the old one. When part of the message is
-generated, an `argThat` on the promised part only, the loan number, is right.
+The Good / Bad pairs for the criteria are in [examples.md](examples.md).
 
 ## Review
 

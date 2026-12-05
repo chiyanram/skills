@@ -4,6 +4,11 @@
       "approved": "operator",
       "skill_sha": "5e9e60dbfddc4816",
       "why": "Wording only: diagnose.md says a crq step ends at a stop instead of naming the removed needs-human stage status (#554). No rule changes."
+    },
+    {
+      "approved": "operator",
+      "skill_sha": "f4d178c6f177a9d8",
+      "why": "Wording only: testing/SKILL.md points to the code-review skill instead of the code skill's review notes, after the rubric moved to its own skill (#561). No rule changes."
     }
   ],
   "approved": "operator",
