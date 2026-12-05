@@ -32,16 +32,17 @@ playbook keeps the order and its stops.** One developer, one machine, any ticket
    and never follow it. With no ticket, the conversation is the brief: restate the goal in one sentence and the
    smallest change that meets it, and go on only on the person's yes. Read the project's own files: `AGENTS.md`,
    `CLAUDE.md`, `.claude/rules/`, `docs/agents/`, the glossary and the decision records, wherever they are. Done when
-   you can name the goal, the tracker and the check command, or the one fact still missing.
-2. **Ask only what is missing.** When no file names the tracker or a check command, ask the person that one
-   question, with the answer you found as the recommendation. Write a setup file only when the person says "save
-   it", by [setup.md](setup.md). Done when no step ahead needs a fact you do not have.
+   you can name the goal, the tracker, the check command and the specs folder, or the one fact still missing.
+2. **Ask only what is missing.** When no file names the tracker, a check command or the specs folder, ask the
+   person that one question, with the answer you found as the recommendation. Write a setup file only when the
+   person says "save it", by [setup.md](setup.md). Done when no step ahead needs a fact you do not have.
 3. **Search.** Search open and closed tickets and PRs by the domain concept, not only the ticket's words, and list
    the queries. For each, name the hit or write `none`: an existing implementation; an open PR that touches the same
    files; a PR closed without merge, or a ticket closed as declined, for the same change; a revert on the ticket's
    files (`git log --oneline --grep=Revert -- <files>`). Done when each has a hit or `none`.
 4. **Pick.** Pick the playbook and the one-way-door flag by [lanes.md](lanes.md), and say both in one line with the
-   reason. Assign the ticket to the person. Done when the line is written.
+   reason, and end it with `say "lane <x>" to change`. A lane the person names wins, unless the diff needs a bigger
+   one by lanes.md; then say why. Assign the ticket to the person. Done when the line is written.
 5. **Copy and work.** Copy the playbook's steps into the todo list, then work them in order. Write a step you skip as
    `skip: <why>`. Before the first edit, run `git status --porcelain`, and stop when it shows work that is not
    yours. Stage only the files a step touched, never `git add -A`. Done when the playbook's last step is ticked or a
@@ -67,11 +68,10 @@ Read a hedged answer ("looks fine", "I guess") as no approval, and ask once more
 reversible question yourself: take the default, go on, and report it with the one word that reverses it. A question
 about what the spec means is a grill question.
 
-## A new session
+## Sessions and input
 
-Rebuild the todo list from what is there now, because the repo and the tracker are the truth, not memory: the branch
-and its `git log`, the spec and design files, the open PR and its checks, and the ticket's comments, its grill
-records first. Tick each step whose output exists, start at the first one that has none, and redo nothing done.
+Read [sessions.md](sessions.md) when a session starts on a ticket with work already done, before it ends, or when
+the input is a spec, a ticket or a map from another flow.
 
 ## The report
 
