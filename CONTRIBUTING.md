@@ -55,7 +55,8 @@ Pull requests are squash-merged, so the commit on `main` is the **PR title** and
   scope and imperative summary, and the issue as `(#N)` or `(owner/repo#N)`. `!` after the scope marks a breaking
   change. Check it with `python3 scripts/pr_title.py "<title>"`, as CI does.
 - **Description**: the template's shape: the `Why:` line, the breaking-change, rollback and where-to-look lines, the
-  evidence, the change and the checklist, footers last. Check it with `python3 scripts/pr_body.py < body.md`.
+  change as a picture, the evidence and the checklist, footers last. Check it with
+  `python3 scripts/pr_body.py < body.md`.
 - **A breaking change** carries three marks that agree: `Breaking change: yes`, `!` after the scope, and a
   `BREAKING CHANGE:` footer. semantic-release reads only the `!` and the footer.
 - **No tool or co-author lines**: no `Co-Authored-By`, no "Generated with" line.
