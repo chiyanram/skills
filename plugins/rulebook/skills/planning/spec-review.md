@@ -20,6 +20,17 @@ design. Read it when you write, revise or review a spec or a design before appro
   supports it. It reports what is there, with no fixes, critique or proposals. It heads each finding with the claim
   it proves, such as "A reminder goes out only for a loan due within two days", never a topic such as "Reminders",
   because a reader who skims the headings gets the findings.
+- After the blind research, sort each pattern it found in the touched code as `need` (the ticket, the spec or the
+  glossary asks for it), `workaround` (it serves only old code: a shim, a defensive check, an old framework) or
+  `unknown`, each with its reason, because a plan keeps every pattern it is not told to drop. Each `unknown` is a
+  question for the person.
+- Name the seams where the change can stop without editing the code around it. With no seam, name the smallest case
+  to change by hand first and plan from what it shows, because a plan with no seam re-creates the old logic in the
+  new code.
+- When a merged PR already made this change once, read its diff in full and list each file, test and rule it touched
+  that the ticket does not name, because one case done by hand shows the rules no doc states.
+- Show the person the research notes and the sort before the spec, because a spec built on an unchecked map inherits
+  its errors.
 - Look up what code and docs can answer before you ask the human. Each question still open at approval names its
   decider, options with a recommendation, and why it does not block building, because a bare question outlives the
   build. A draft spec may hold open questions.
