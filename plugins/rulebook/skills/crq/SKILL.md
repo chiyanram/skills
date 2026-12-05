@@ -63,6 +63,7 @@ playbook keeps the order and its stops.** One developer, one machine, any ticket
 3. An act that cannot be undone and that the person has not allowed: push, PR, merge, a migration on shared data, a
    delete.
 4. A review or build loop still red after 3 rounds.
+5. A slice whose manual step is not `none` waits for the person to try it.
 
 Read a hedged answer ("looks fine", "I guess") as no approval, and ask once more. Nothing else stops. Decide a
 reversible question yourself: take the default, go on, and report it with the one word that reverses it. A question
