@@ -54,27 +54,17 @@ A plugin changes only at a release, because each one sets a version and Claude C
 release, run `claude plugin marketplace update chiyanram`, then `claude plugin update rulebook@chiyanram` and
 `claude plugin update toolbox@chiyanram`.
 
-## Use
+## Docs
 
-| skill | load it when you |
+| read | when you want |
 |---|---|
-| [testing](plugins/rulebook/skills/testing/SKILL.md) | choose, write or review a test |
-| [playwright](plugins/rulebook/skills/playwright/SKILL.md) | write, run or fix a Playwright end-to-end or smoke spec |
-| [code](plugins/rulebook/skills/code/SKILL.md) | write or review production code |
-| [agent](plugins/rulebook/skills/agent/SKILL.md) | write or review code that calls a model or runs an agent |
-| [retro](plugins/rulebook/skills/retro/SKILL.md) | a scrubbed report of what each skill did, why it stopped, and the findings worth fixing |
-| [migrations](plugins/rulebook/skills/migrations/SKILL.md) | write or review a database migration |
-| [obs](plugins/rulebook/skills/obs/SKILL.md) | write or review a log call, a metric or a trace |
-| [planning](plugins/rulebook/skills/planning/SKILL.md) | write or review a spec, a design or a diagram |
-| [writing](plugins/rulebook/skills/writing/SKILL.md) | write or review a doc, a README, an AGENTS.md, a skill or a PR body |
-| [crq](plugins/rulebook/skills/crq/SKILL.md) | take one ticket to ready to merge by one short playbook (typed: `/crq`) |
-| [grilling](plugins/rulebook/skills/grilling/SKILL.md) | want a plan, decision or idea questioned in rounds |
-| [chief-of-staff](plugins/rulebook/skills/chief-of-staff/SKILL.md) | want to know where you are across all your open work, and the one next move |
-
+| [guide](docs/guide.md) | to take an idea or a ticket to a pull request, step by step |
+| [reference](docs/reference.md) | what each playbook, stop, agent and review does, exactly |
+| [explanation](docs/explanation.md) | why it works this way |
+| [rulebook skills](plugins/rulebook/README.md#skills) · [toolbox tools](plugins/toolbox/README.md#tools) | the list of skills and tools |
 
 A project points at a skill by name, never by path: "use the `testing` skill (rulebook plugin) and read its notes on
-tests that call a model". The [rulebook README](plugins/rulebook/README.md) and the
-[toolbox README](plugins/toolbox/README.md) have more on each skill.
+tests that call a model".
 
 ## Contributing
 
