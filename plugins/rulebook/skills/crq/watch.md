@@ -31,9 +31,9 @@ noisy style thread is cheap and skipping a real data bug is not. When in doubt, 
 
 - **Act on**: fix it, push, then reply with the commit SHA and resolve the thread.
 - **Dismissed**: reply with the proof, a `file:line` or the test that runs, resolve the thread, and log it.
-- Reply in a thread with `gh api repos/<owner>/<repo>/pulls/<n>/comments/<id>/replies -f body=<file contents>`, and
-  resolve it with the `resolveReviewThread` mutation through `gh api graphql`. When a call fails, leave the thread
-  open and list it in the report.
+- Reply in a thread and resolve it with the "Reply to a review thread" and "Resolve a review thread" commands in
+  `docs/agents/issue-tracker.md`, or on GitHub by [gh.md](gh.md) when that file has no such line. When a call
+  fails, leave the thread open and list it in the report.
 
 ## Review
 
