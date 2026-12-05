@@ -30,6 +30,7 @@ See the [root README](../../README.md#quick-start) for GitHub Copilot CLI and ot
 | [arena](skills/arena/SKILL.md) | `/toolbox:arena` | runs several agents on one design task from one commit, scores them by a hidden rubric and a judge on another model, and builds the best with grafts from the rest |
 | [git-guardrails](skills/git-guardrails/SKILL.md) | `/toolbox:git-guardrails` | checks the host's protection on the default branch and adds settings.json deny rules for git commands that lose work, while agents still commit and push their branches |
 | [worktree-audit](skills/worktree-audit/SKILL.md) | `/toolbox:worktree-audit` | lists every git worktree with size, merge state, uncommitted work, pull request and last session, with a suggested bucket; deletes nothing |
+| [research-change](skills/research-change/SKILL.md) | `/toolbox:research-change` | maps what a change will touch before anyone plans it: what exists, what connects, what it affects, and which patterns are needs or workarounds, for the person to check |
 | [weigh-source](skills/weigh-source/SKILL.md) | `/toolbox:weigh-source` | weighs a shared article, talk or post against this project's design and the field: what to take, reject or watch |
 
 A tool joins only after it has been read in full, tied to a real moment in our work, and tried once on a named task.
