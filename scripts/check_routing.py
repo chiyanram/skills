@@ -18,7 +18,7 @@ A typed-only skill (`disable-model-invocation: true`) is skipped: its descriptio
 nothing routes to it.
 
 It approximates the real router: it sees words, not meaning. A model-graded run (`claude plugin eval`) costs tokens,
-so it stays a manual step and never runs here.
+so it runs by hand with `scripts/trigger_eval.py` and never runs here.
 """
 import json
 import math
